@@ -10,8 +10,8 @@ Notes from my own learning path. Not perfect, but hopefully useful. Issues and P
 
 | # | Lab | What you learn |
 |---|-----|----------------|
-| 0 | [`gh-action-0`](gh-action-0/) | First workflow, events, jobs, runners and steps |
-| 1 | `gh-action-1` | Workflow triggers, events, branches and path filters |
+| 0 | [`gh-action-0`](gh-action-0/README.md) | First workflow, events, jobs, runners and steps |
+| 1 | [`gh-action-1-events`](gh-action-1-events/README.md)  | Workflow triggers, events, branches and path filters |
 | 2 | `gh-action-2` | Variables, environment variables, secrets and contexts |
 | 3 | `gh-action-3` | Multiple jobs, dependencies and execution order |
 | 4 | `gh-action-4` | Workflow artifacts, uploading and downloading files |
