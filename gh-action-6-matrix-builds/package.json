@@ -1,0 +1,8 @@
+{
+  "name": "gh-action-6-matrix-builds",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

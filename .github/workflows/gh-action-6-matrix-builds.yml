@@ -1,0 +1,51 @@
+name: GH Action 6 - Matrix Builds
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gh-action-6-matrix-builds/**'
+      - '.github/workflows/gh-action-6-matrix-builds.yml'
+
+  pull_request:
+    paths:
+      - 'gh-action-6-matrix-builds/**'
+      - '.github/workflows/gh-action-6-matrix-builds.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Label each matrix job with its Node version and OS for clear run logs 
+    name: Test (Node ${{ matrix.node-version }} - ${{ matrix.os }})
+
+    # Select the runner os from the current matrix combination.
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      # 2 Node.js versions x 2 operating systems = 4 jobs.
+      matrix:
+        node-version: [22, 24]
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      # matrix.node-version resolves to the Node.js version assigned to the current job
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install dependencies
+        working-directory: gh-action-6-matrix-builds
+        run: npm ci
+
+      - name: Run tests
+        working-directory: gh-action-6-matrix-builds
+        run: npm test
