@@ -36,7 +36,7 @@ All experiments run in your own repository, so you can modify workflows and test
 | 3 | [`gh-action-3-jobs`](gh-action-3-jobs/README.md) | Multiple jobs, dependencies and execution order |
 | 4 | [`gh-action-4-artifacts`](gh-action-4-artifacts/README.md) | Workflow artifacts, uploading and downloading files |
 | 5 | [`gh-action-5-caching`](gh-action-5-caching/README.md) | Dependency caching and build optimization |
-| 6 | `gh-action-6` | Matrix builds and multiple execution environments |
+| 6 | [`gh-action-6-matrix-builds`](gh-action-6-matrix-builds/README.md) | Matrix builds and multiple execution environments |
 | 7 | `gh-action-7` | Conditional execution, expressions and status checks |
 | 8 | `gh-action-8` | Running jobs inside Docker containers |
 | 9 | `gh-action-9` | Reusable workflows and workflow composition |
