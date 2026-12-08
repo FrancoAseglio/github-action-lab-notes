@@ -12,7 +12,7 @@ Notes from my own learning path. Not perfect, but hopefully useful. Issues and P
 |---|-----|----------------|
 | 0 | [`gh-action-0`](gh-action-0/README.md) | First workflow, events, jobs, runners and steps |
 | 1 | [`gh-action-1-events`](gh-action-1-events/README.md)  | Workflow triggers, events, branches and path filters |
-| 2 | `gh-action-2` | Variables, environment variables, secrets and contexts |
+| 2 | [`gh-action-2-variables`](gh-action-2-variables/README.md) | Variables, environment variables, secrets and contexts |
 | 3 | `gh-action-3` | Multiple jobs, dependencies and execution order |
 | 4 | `gh-action-4` | Workflow artifacts, uploading and downloading files |
 | 5 | `gh-action-5` | Dependency caching and build optimization |

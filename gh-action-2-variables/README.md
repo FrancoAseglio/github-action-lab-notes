@@ -1,0 +1,103 @@
+# GH Action 2 - Variables and Contexts
+
+## Objective
+
+Understand how to define, access and share data in GitHub Actions workflows.
+
+## Topics
+
+- Environment variables and their scopes.
+- GitHub contexts.
+- Repository variables and secrets.
+- Passing outputs between steps.
+
+## Experiments
+
+### 1. Environment variables
+
+Inspect the `APP_NAME`, `TARGET_ENV` and `LOG_LEVEL` variables.
+
+- Identify where each variable is defined.
+- Understand its scope.
+- Move a variable to another scope and observe the result.
+
+#### Variable scope hierarchy
+
+```text
+Workflow
+│
+├── env: APP_NAME
+│
+└── Job: inspect-context
+    │
+    ├── env: TARGET_ENV
+    │
+    └── Step: Display environment variables
+        │
+        └── env: LOG_LEVEL
+```
+
+| Scope | Availability |
+|---|---|
+| Workflow | All jobs and steps |
+| Job | All steps within that job |
+| Step | Only that step |
+
+When the same variable is defined at multiple levels, the most specific value takes precedence:
+
+**Step > Job > Workflow**
+
+### 2. GitHub contexts
+
+Inspect the `github` context values:
+
+- `github.repository`
+- `github.ref`
+- `github.event_name`
+
+Compare their values when running the workflow through different events.
+
+### 3. Repository variables
+
+Create a repository variable:
+
+```bash
+gh variable set DEPLOY_REGION --body "eu-west-1"
+```
+
+Run the workflow and inspect its value through `vars.DEPLOY_REGION`.
+
+### 4. Repository secrets
+
+Create a repository secret:
+
+```bash
+gh secret set DEMO_TOKEN
+```
+
+Provide a test value when prompted.
+
+Run the workflow and verify that it detects the secret without printing its value.
+
+### 5. Step outputs
+
+Inspect how the `generate` step exposes an output through `$GITHUB_OUTPUT`.
+
+Access it from the next step using:
+
+```yaml
+${{ steps.generate.outputs.message }}
+```
+
+## Useful commands
+
+```bash
+gh variable list
+gh secret list
+gh workflow run gh-action-2-variables.yml --ref main
+gh run list --workflow=gh-action-2-variables.yml
+```
+
+## Expected result
+
+Understand the difference between environment variables, contexts, repository variables, secrets and step outputs.

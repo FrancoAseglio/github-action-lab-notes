@@ -1,0 +1,81 @@
+name: GH Action 2 - Variables and Contexts
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gh-action-2-variables/**'
+      - '.github/workflows/gh-action-2-variables.yml'
+
+  pull_request:
+    paths:
+      - 'gh-action-2-variables/**'
+      - '.github/workflows/gh-action-2-variables.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Workflow-level environment variable
+env:
+  APP_NAME: github-action-lab
+
+jobs:
+  inspect-context:
+    name: Inspect Variables and Contexts
+    runs-on: ubuntu-latest
+
+    # Job-level environment variable
+    env:
+      TARGET_ENV: development
+
+    steps:
+      - name: Display environment variables
+        # Step-level environment variable
+        env:
+          LOG_LEVEL: debug
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Target environment: $TARGET_ENV"
+          echo "Log level: $LOG_LEVEL"
+
+      - name: Display GitHub context
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch/Ref: ${{ github.ref }}"
+          echo "Event: ${{ github.event_name }}"
+
+      - name: Read repository variable
+        # Step-level variable populated from a repository variable
+        env:
+          DEPLOY_REGION: ${{ vars.DEPLOY_REGION }}
+        run: |
+          if [ -n "$DEPLOY_REGION" ]; then
+            echo "Deployment region: $DEPLOY_REGION"
+          else
+            echo "DEPLOY_REGION is not configured."
+          fi
+
+      - name: Check repository secret
+        # Step-level variable populated from a repository secret
+        env:
+          DEMO_TOKEN: ${{ secrets.DEMO_TOKEN }}
+        run: |
+          if [ -n "$DEMO_TOKEN" ]; then
+            echo "Secret is configured."
+          else
+            echo "Secret is not configured."
+          fi
+
+      - name: Generate step output
+        # Defines an output named "message" for this step
+        id: generate
+        run: |
+          echo "message=Data from a previous step!" >> "$GITHUB_OUTPUT"
+
+      - name: Read step output
+        # Reads the "message" output from the "generate" step
+        run: |
+          echo "Previous step said: ${{ steps.generate.outputs.message }}"
