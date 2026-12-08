@@ -2,16 +2,36 @@
 
 Hands-on GitHub Actions labs exploring workflow automation, CI/CD and GitHub's automation platform.
 
-Work through workflow triggers, variables, jobs, artifacts, caching, matrix builds, reusable workflows, custom actions, security and deployment using practical examples and source code.
+Work through workflow triggers, variables, jobs, artifacts, caching, matrix builds,  
+reusable workflows, custom actions, security and deployment using practical examples and source code.
 
-Notes from my own learning path. Not perfect, but hopefully useful. Issues and PRs welcome!
+Notes from my own learning path. Not perfect, but hopefully useful.  
+Issues and PRs welcome!
+
+## Getting started
+
+Want to complete the labs yourself? Create your own copy of this repository.
+
+1. Click **Use this template → Create a new repository**.
+2. Choose a repository name and visibility.
+3. Clone your new repository:
+
+```bash
+git clone https://github.com/<YOUR_USERNAME>/<YOUR_REPOSITORY>.git
+cd <YOUR_REPOSITORY>
+```
+
+4. Make sure GitHub Actions are enabled in your repository.
+5. Start with Lab 0 and follow the numbered sequence.
+
+All experiments run in your own repository, so you can modify workflows and test changes independently.
 
 ## The labs
 
 | # | Lab | What you learn |
 |---|-----|----------------|
 | 0 | [`gh-action-0`](gh-action-0/README.md) | First workflow, events, jobs, runners and steps |
-| 1 | [`gh-action-1-events`](gh-action-1-events/README.md)  | Workflow triggers, events, branches and path filters |
+| 1 | [`gh-action-1-events`](gh-action-1-events/README.md) | Workflow triggers, events, branches and path filters |
 | 2 | [`gh-action-2-variables`](gh-action-2-variables/README.md) | Variables, environment variables, secrets and contexts |
 | 3 | [`gh-action-3-jobs`](gh-action-3-jobs/README.md) | Multiple jobs, dependencies and execution order |
 | 4 | [`gh-action-4-artifacts`](gh-action-4-artifacts/README.md) | Workflow artifacts, uploading and downloading files |
@@ -25,7 +45,9 @@ Notes from my own learning path. Not perfect, but hopefully useful. Issues and P
 | 12 | `gh-action-12` | Continuous Deployment and GitHub environments |
 | 13 | `gh-action-13` | Security, permissions, secrets and OIDC |
 
-Suggested order: follow the numbered labs. Each lab introduces new concepts and builds on previous examples. Individual lab READMEs describe their objectives, prerequisites, implementation and experiments.
+Suggested order: follow the numbered labs.  
+Each lab introduces new concepts and builds on previous examples.  
+Individual lab READMEs describe their objectives, prerequisites, implementation and experiments.
 
 ## Prerequisites
 
@@ -45,7 +67,7 @@ git --version
 ## Before you start
 
 - **Read the lab README first.** Each lab documents its objectives, implementation, expected results and suggested experiments.
-- **Use a test repository when experimenting.** Some workflows can modify repository content, create releases or deploy applications.
+- **Use your own repository.** Experiment in your provisioned copy rather than directly in the original template.
 - **Be careful with secrets.** Never commit access tokens, passwords, private keys or other credentials.
 - **Understand workflow permissions.** Give workflows only the permissions they actually need.
 - **Inspect execution logs.** Understanding why a workflow succeeds or fails is part of the learning process.
@@ -58,6 +80,7 @@ git --version
 ├── .github/
 │   └── workflows/
 │       ├── gh-action-0-hello-world.yml
+│       ├── gh-action-N-blablabla.yml
 │       └── ...
 │
 ├── gh-action-0/
@@ -65,11 +88,10 @@ git --version
 │   └── scripts/
 │       └── hello.sh
 │
-├── gh-action-1/
-│   └── ...
-│
-├── gh-action-2/
-│   └── ...
+├── gh-action-1-events/
+│   └── README.md
+├── gh-action-N-blablabla/
+│   └── README.md
 │
 ├── .gitignore
 ├── LICENSE
@@ -78,7 +100,8 @@ git --version
 
 Each numbered directory contains its own README, source code and supporting files used by the lab.
 
-Workflow definitions are stored in `.github/workflows/`, as required by GitHub Actions. This keeps executable workflows separate from their corresponding learning material.
+Workflow definitions are stored in `.github/workflows/`, as required by GitHub Actions.  
+This keeps executable workflows separate from their corresponding learning material.
 
 ## References
 
