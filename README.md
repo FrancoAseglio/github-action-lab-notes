@@ -1,0 +1,93 @@
+# ⚙️ GitHub Actions Lab
+
+Hands-on GitHub Actions labs exploring workflow automation, CI/CD and GitHub's automation platform.
+
+Work through workflow triggers, variables, jobs, artifacts, caching, matrix builds, reusable workflows, custom actions, security and deployment using practical examples and source code.
+
+Notes from my own learning path. Not perfect, but hopefully useful. Issues and PRs welcome!
+
+## The labs
+
+| # | Lab | What you learn |
+|---|-----|----------------|
+| 0 | [`gh-action-0`](gh-action-0/) | First workflow, events, jobs, runners and steps |
+| 1 | `gh-action-1` | Workflow triggers, events, branches and path filters |
+| 2 | `gh-action-2` | Variables, environment variables, secrets and contexts |
+| 3 | `gh-action-3` | Multiple jobs, dependencies and execution order |
+| 4 | `gh-action-4` | Workflow artifacts, uploading and downloading files |
+| 5 | `gh-action-5` | Dependency caching and build optimization |
+| 6 | `gh-action-6` | Matrix builds and multiple execution environments |
+| 7 | `gh-action-7` | Conditional execution, expressions and status checks |
+| 8 | `gh-action-8` | Running jobs inside Docker containers |
+| 9 | `gh-action-9` | Reusable workflows and workflow composition |
+| 10 | `gh-action-10` | Creating custom JavaScript and composite actions |
+| 11 | `gh-action-11` | Continuous Integration: build, lint and test |
+| 12 | `gh-action-12` | Continuous Deployment and GitHub environments |
+| 13 | `gh-action-13` | Security, permissions, secrets and OIDC |
+
+Suggested order: follow the numbered labs. Each lab introduces new concepts and builds on previous examples. Individual lab READMEs describe their objectives, prerequisites, implementation and experiments.
+
+## Prerequisites
+
+- A [GitHub](https://github.com/) account
+- [Git](https://git-scm.com/)
+- Basic knowledge of Git and GitHub
+- Basic command-line knowledge
+
+Some labs may require additional tools, depending on their subject.
+
+Quick check:
+
+```bash
+git --version
+```
+
+## Before you start
+
+- **Read the lab README first.** Each lab documents its objectives, implementation, expected results and suggested experiments.
+- **Use a test repository when experimenting.** Some workflows can modify repository content, create releases or deploy applications.
+- **Be careful with secrets.** Never commit access tokens, passwords, private keys or other credentials.
+- **Understand workflow permissions.** Give workflows only the permissions they actually need.
+- **Inspect execution logs.** Understanding why a workflow succeeds or fails is part of the learning process.
+- **Clean up after experiments.** Remove temporary branches, artifacts, deployments or resources when they are no longer needed.
+
+## Repository structure
+
+```text
+.
+├── .github/
+│   └── workflows/
+│       ├── gh-action-0-hello-world.yml
+│       └── ...
+│
+├── gh-action-0/
+│   ├── README.md
+│   └── scripts/
+│       └── hello.sh
+│
+├── gh-action-1/
+│   └── ...
+│
+├── gh-action-2/
+│   └── ...
+│
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+Each numbered directory contains its own README, source code and supporting files used by the lab.
+
+Workflow definitions are stored in `.github/workflows/`, as required by GitHub Actions. This keeps executable workflows separate from their corresponding learning material.
+
+## References
+
+- [GitHub Actions documentation](https://docs.github.com/en/actions)
+- [Understanding GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions)
+- [Workflow syntax reference](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [GitHub Actions Marketplace](https://github.com/marketplace?type=actions)
+- [GitHub Actions community examples](https://github.com/actions)
+
+## License
+
+[MIT](LICENSE)

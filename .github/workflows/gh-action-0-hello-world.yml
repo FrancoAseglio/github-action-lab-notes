@@ -1,0 +1,34 @@
+name: GH Action 0 - Hello World
+
+# Events that trigger this workflow
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# Minimum permissions required
+permissions:
+  contents: read
+
+jobs:
+  hello-world:
+    name: Hello World Job
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Download the repository source code
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      # Step 2: Display basic GitHub context
+      - name: Display execution information
+        run: |
+          echo "Hello from GitHub Actions!"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch/Ref: $GITHUB_REF"
+          echo "Triggered by: $GITHUB_EVENT_NAME"
+          echo "Runner OS: $RUNNER_OS"
+
+      # Step 3: Execute a repository script
+      - name: Run hello script
+        run: bash gh-action-0/scripts/hello.sh
