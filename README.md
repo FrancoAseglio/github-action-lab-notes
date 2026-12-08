@@ -2,10 +2,10 @@
 
 Hands-on GitHub Actions labs exploring workflow automation, CI/CD and GitHub's automation platform.
 
-Work through workflow triggers, variables, jobs, artifacts, caching, matrix builds,  
+Work through workflow triggers, variables, jobs, artifacts, caching, matrix builds,
 reusable workflows, custom actions, security and deployment using practical examples and source code.
 
-Notes from my own learning path. Not perfect, but hopefully useful.  
+Notes from my own learning path. Not perfect, but hopefully useful.
 Issues and PRs welcome!
 
 ## Getting started
@@ -44,9 +44,10 @@ All experiments run in your own repository, so you can modify workflows and test
 | 11 | `gh-action-11` | Continuous Integration: build, lint and test |
 | 12 | `gh-action-12` | Continuous Deployment and GitHub environments |
 | 13 | `gh-action-13` | Security, permissions, secrets and OIDC |
+| Quiz | [`quiz`](quiz/README.md) | Interactive practice for Labs 0–5, with quiz and study modes |
 
-Suggested order: follow the numbered labs.  
-Each lab introduces new concepts and builds on previous examples.  
+Suggested order: follow the numbered labs.
+Each lab introduces new concepts and builds on previous examples.
 Individual lab READMEs describe their objectives, prerequisites, implementation and experiments.
 
 ## Prerequisites
@@ -100,7 +101,7 @@ git --version
 
 Each numbered directory contains its own README, source code and supporting files used by the lab.
 
-Workflow definitions are stored in `.github/workflows/`, as required by GitHub Actions.  
+Workflow definitions are stored in `.github/workflows/`, as required by GitHub Actions.
 This keeps executable workflows separate from their corresponding learning material.
 
 ## References
