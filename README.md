@@ -1,4 +1,4 @@
-# ⚙️ GitHub Actions Lab
+# ⚙️ GitHub Actions Lab Notes
 
 Hands-on GitHub Actions labs exploring workflow automation, CI/CD and GitHub's automation platform.
 
