@@ -1,0 +1,78 @@
+name: GH Action 3 - Jobs and Dependencies
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gh-action-3-jobs/**'
+      - '.github/workflows/gh-action-3-jobs.yml'
+
+  pull_request:
+    paths:
+      - 'gh-action-3-jobs/**'
+      - '.github/workflows/gh-action-3-jobs.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    name: Prepare
+    runs-on: ubuntu-latest
+
+    # Expose the step output at job level
+    outputs:
+      message: ${{ steps.generate.outputs.message }}
+
+    steps:
+      - name: Generate value
+        id: generate
+        run: |
+          echo "message=Hello from Prepare!" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    # Wait for "prepare" and make its outputs available
+    needs: prepare
+
+    steps:
+      - name: Validate job output
+        env:
+          ACTUAL_MESSAGE: ${{ needs.prepare.outputs.message }}
+          EXPECTED_MESSAGE: "Hello from Prepare!"
+        run: |
+          echo "Expected: $EXPECTED_MESSAGE"
+          echo "Received: $ACTUAL_MESSAGE"
+
+          if [ "$ACTUAL_MESSAGE" = "$EXPECTED_MESSAGE" ]; then
+            echo "Build validation successful."
+          else
+            echo "::error::Build validation failed."
+            exit 1
+          fi
+
+  report:
+    name: Report
+    runs-on: ubuntu-latest
+    # Also depends on "prepare" running alongside build
+    needs: prepare
+
+    steps:
+      - name: Validate job output
+        env:
+          ACTUAL_MESSAGE: ${{ needs.prepare.outputs.message }}
+          EXPECTED_MESSAGE: "Hello from Prepare!"
+        run: |
+          echo "Expected: $EXPECTED_MESSAGE"
+          echo "Received: $ACTUAL_MESSAGE"
+
+          if [ "$ACTUAL_MESSAGE" = "$EXPECTED_MESSAGE" ]; then
+            echo "Message validation successful."
+          else
+            echo "::error::Message validation failed."
+            exit 1
+          fi
