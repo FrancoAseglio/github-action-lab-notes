@@ -44,7 +44,7 @@ All experiments run in your own repository, so you can modify workflows and test
 | 11 | `gh-action-11` | Continuous Integration: build, lint and test |
 | 12 | `gh-action-12` | Continuous Deployment and GitHub environments |
 | 13 | `gh-action-13` | Security, permissions, secrets and OIDC |
-| Quiz | [`quiz`](quiz/README.md) | Interactive practice for Labs 0–5, with quiz and study modes |
+| Quiz | [`quiz`](quiz/README.md) | Interactive practice for Labs, with quiz and study modes |
 
 Suggested order: follow the numbered labs.
 Each lab introduces new concepts and builds on previous examples.
