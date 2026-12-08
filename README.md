@@ -14,7 +14,7 @@ Notes from my own learning path. Not perfect, but hopefully useful. Issues and P
 | 1 | [`gh-action-1-events`](gh-action-1-events/README.md)  | Workflow triggers, events, branches and path filters |
 | 2 | [`gh-action-2-variables`](gh-action-2-variables/README.md) | Variables, environment variables, secrets and contexts |
 | 3 | [`gh-action-3-jobs`](gh-action-3-jobs/README.md) | Multiple jobs, dependencies and execution order |
-| 4 | `gh-action-4` | Workflow artifacts, uploading and downloading files |
+| 4 | [`gh-action-4-artifacts`](gh-action-4-artifacts/README.md) | Workflow artifacts, uploading and downloading files |
 | 5 | `gh-action-5` | Dependency caching and build optimization |
 | 6 | `gh-action-6` | Matrix builds and multiple execution environments |
 | 7 | `gh-action-7` | Conditional execution, expressions and status checks |
