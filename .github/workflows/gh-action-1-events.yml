@@ -4,12 +4,18 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'gh-action-1-events/**'
+      - '.github/workflows/gh-action-1-events.yml'
 
   pull_request:
     types:
       - opened
       - synchronize
       - reopened
+    paths:
+      - 'gh-action-1-events/**'
+      - '.github/workflows/gh-action-1-events.yml'
 
   workflow_dispatch:
 
@@ -26,4 +32,5 @@ jobs:
         run: |
           echo "Event: $GITHUB_EVENT_NAME"
           echo "Ref: $GITHUB_REF"
+          echo "Commit: $GITHUB_SHA"
           echo "Repository: $GITHUB_REPOSITORY"

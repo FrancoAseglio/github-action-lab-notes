@@ -2,20 +2,19 @@
 
 ## Objective
 
-Understand how GitHub Actions workflows are triggered by repository activity 
-and how to control their execution.
+Understand workflow triggers and how to control execution using: 
+_events, branch filters and path filters_.
 
 ## Concepts
 
 | Concept | Description |
 |---|---|
-| Event | Activity that triggers a workflow |
 | `push` | Triggered when commits are pushed |
 | `pull_request` | Triggered by pull request activity |
 | `workflow_dispatch` | Allows manual execution |
-| Activity types | Specify which pull request activities trigger a workflow |
+| Activity types | Select pull request activities |
 | Branch filters | Restrict execution to selected branches |
-| Path filters | Restrict execution to changes in selected files |
+| Path filters | Restrict execution to selected files or directories |
 
 ## Project structure
 
@@ -23,7 +22,7 @@ and how to control their execution.
 .github/workflows/
 └── gh-action-1-events.yml
 
-gh-action-1/
+gh-action-1-events/
 └── README.md
 ```
 
@@ -31,21 +30,15 @@ gh-action-1/
 
 ### 1. Push event
 
-Configure the workflow to trigger only when commits are pushed to `main`.
-
-```yaml
-on:
-  push:
-    branches:
-      - main
-```
-
-Make a change and push it:
+Modify a file inside the Lab 1 directory and push to `main`:
 
 ```bash
-echo "Push event experiment" >> test.txt
-git add test.txt
+echo "Push event experiment" >> gh-action-1-events/test.txt
+
+git add gh-action-1-events/test.txt
+
 git commit -m "test: explore push event"
+
 git push origin main
 ```
 
@@ -55,54 +48,31 @@ Inspect the execution:
 gh run list --workflow="gh-action-1-events.yml"
 ```
 
-**Observe:** the triggering event, branch, and execution result.
-
 ### 2. Manual execution
 
-Configure the workflow to support manual execution:
-
-```yaml
-on:
-  workflow_dispatch:
-```
-
-Trigger it from the terminal:
+Trigger the workflow manually:
 
 ```bash
 gh workflow run gh-action-1-events.yml --ref main
+
 gh run watch
 ```
 
-Inspect the execution logs:
-
-```bash
-gh run list --workflow="gh-action-1-events.yml"
-gh run view <run-id> --log
-```
-
-**Observe:** how `GITHUB_EVENT_NAME` identifies the manual trigger.
+**Observe:** `GITHUB_EVENT_NAME` identifies the triggering event.
 
 ### 3. Pull request events
 
-Configure the workflow to react to selected pull request activities:
-
-```yaml
-on:
-  pull_request:
-    types:
-      - opened
-      - synchronize
-      - reopened
-```
-
-Create a feature branch:
+Create a feature branch and push a change:
 
 ```bash
 git switch -c feature/pr-experiment
 
-echo "Pull request experiment" >> pr-test.txt
-git add pr-test.txt
+echo "Pull request experiment" >> gh-action-1-events/pr-test.txt
+
+git add gh-action-1-events/pr-test.txt
+
 git commit -m "test: explore pull request events"
+
 git push -u origin feature/pr-experiment
 ```
 
@@ -114,59 +84,49 @@ gh pr create --base main --head feature/pr-experiment \
   --body "Exploring GitHub Actions triggers."
 ```
 
-Push another commit to the same branch:
+Push another commit to trigger `synchronize`:
 
 ```bash
-echo "Another commit" >> pr-test.txt
-git add pr-test.txt
+echo "Another commit" >> gh-action-1-events/pr-test.txt
+
+git add gh-action-1-events/pr-test.txt
+
 git commit -m "test: update pull request"
+
 git push
 ```
 
 **Observe:**
+- `opened`: pull request created.
+- `synchronize`: new commits pushed.
+- `reopened`: closed pull request reopened.
 
-- `opened`: a pull request is created.
-- `synchronize`: new commits are pushed to its source branch.
-- `reopened`: a closed pull request is reopened.
+### 4. Branch and path filters
 
-Inspect the workflow executions:
+The workflow combines:
 
-```bash
-gh run list --workflow="gh-action-1-events.yml"
-```
+- `branches`: only pushes to `main` trigger execution.
+- `paths`: only changes inside `gh-action-1-events/` or its workflow file trigger execution.
 
-### 4. Optional: Filters
+Try modifying a file outside the Lab 1 directory and compare the results.
 
-Experiment with path filters to trigger workflows only when specific files change.
-
-```yaml
-on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'gh-action-1/**'
-```
-
-Make changes both inside and outside the selected directory and compare the results.
-
-**Note:** branch and path filters are evaluated together. Both conditions must match for the workflow to run.
+**Note:** branch and path filters must both match. Manual execution is not restricted by path filters.
 
 ## Important observations
 
 - A workflow can subscribe to multiple events.
-- Activity types determine which pull request actions trigger execution.
+- Multiple workflows can react to the same event.
 - `GITHUB_EVENT_NAME` identifies the triggering event.
 - `GITHUB_REF` and `GITHUB_SHA` depend on the triggering event.
-- For `pull_request`, `GITHUB_REF` generally points to a generated merge reference.
 
 ## Cleanup
 
 ```bash
-gh pr close
+gh pr close <PR_NUMBER> --delete-branch
+
 git switch main
-git push origin --delete feature/pr-experiment
-git branch -d feature/pr-experiment
+
+git branch -D feature/pr-experiment
 ```
 
 Remove temporary test files when finished.

@@ -3,7 +3,15 @@ name: GH Action 0 - Hello World
 # Events that trigger this workflow
 on:
   push:
+    paths:
+      - 'gh-action-0/**'
+      - '.github/workflows/gh-action-0-hello-world.yml'
+
   pull_request:
+    paths:
+      - 'gh-action-0/**'
+      - '.github/workflows/gh-action-0-hello-world.yml'
+
   workflow_dispatch:
 
 # Minimum permissions required
