@@ -1,0 +1,48 @@
+name: GH Action 5 - Caching
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gh-action-5-caching/**'
+      - '.github/workflows/gh-action-5-caching.yml'
+
+  pull_request:
+    paths:
+      - 'gh-action-5-caching/**'
+      - '.github/workflows/gh-action-5-caching.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Install Dependencies
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      # Restore cached npm dependencies, or save them after installation.
+      - name: Cache npm dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('gh-action-5-caching/package-lock.json') }}
+
+      - name: Install dependencies
+        working-directory: gh-action-5-caching
+        run: npm ci
+
+      - name: Display cache information
+        run: |
+          echo "Cache key: npm-${{ runner.os }}-${{ hashFiles('gh-action-5-caching/package-lock.json') }}"
