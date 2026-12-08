@@ -34,6 +34,7 @@ jobs:
 
       # Restore cached npm dependencies, or save them after installation.
       - name: Cache npm dependencies
+        id: npm-cache
         uses: actions/cache@v4
         with:
           path: ~/.npm
@@ -46,3 +47,4 @@ jobs:
       - name: Display cache information
         run: |
           echo "Cache key: npm-${{ runner.os }}-${{ hashFiles('gh-action-5-caching/package-lock.json') }}"
+          echo "Cache hit: ${{ steps.npm-cache.outputs.cache-hit }}"

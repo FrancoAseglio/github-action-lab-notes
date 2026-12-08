@@ -22,6 +22,7 @@ GitHub Actions uses temporary runner workspaces and separate artifact storage.
 - The runner workspace contains a checkout of the repository.
 - Files generated during execution are stored in this workspace.
 - GitHub-hosted runners are temporary and generally discarded after the job finishes.
+- Files are not automatically shared between jobs.
 
 ### Artifact Storage
 
@@ -30,7 +31,7 @@ GitHub Actions uses temporary runner workspaces and separate artifact storage.
 - They remain available for the configured retention period.
 - `actions/download-artifact` retrieves them into another runner's workspace.
 
-### File lifecycle
+### File Lifecycle
 
 ```text
 Prepare job
@@ -47,15 +48,16 @@ GitHub artifact storage
 Build / Report runner workspaces
 ```
 
-**Important:** Job workspaces are isolated. Files are not automatically shared between jobs. Artifacts provide a way to transfer files between them.
+**Important:** Job workspaces are isolated.    
+Artifacts provide a way to transfer files between jobs and preserve them beyond the lifetime of a runner.
 
 ## Experiments
 
-### 1. Generate an artifact
+### 1. Generate an Artifact
 
 Inspect how the `prepare` job creates `output/report.txt`.
 
-### 2. Upload an artifact
+### 2. Upload an Artifact
 
 Inspect the `actions/upload-artifact` step.
 
@@ -64,7 +66,7 @@ Inspect the `actions/upload-artifact` step.
 - Understand the retention period.
 - Locate the artifact in the GitHub Actions run interface.
 
-### 3. Download an artifact
+### 3. Download an Artifact
 
 Inspect how `build` and `report` download the artifact.
 
@@ -73,7 +75,7 @@ Inspect how `build` and `report` download the artifact.
 - Inspect the downloaded file.
 - Compare the contents across jobs.
 
-### 4. Validate an artifact
+### 4. Validate an Artifact
 
 Inspect the validation performed by `report`.
 
@@ -81,7 +83,7 @@ Inspect the validation performed by `report`.
 - Run the workflow again.
 - Observe the job result.
 
-## Useful commands
+## Useful Commands
 
 ```bash
 gh workflow run gh-action-4-artifacts.yml --ref main
@@ -89,6 +91,6 @@ gh run list --workflow=gh-action-4-artifacts.yml
 gh run watch
 ```
 
-## Expected result
+## Expected Result
 
 Understand runner workspaces, GitHub artifact storage, file transfer between independent jobs and artifact retention.
