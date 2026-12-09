@@ -356,13 +356,24 @@ Inspect the logs and verify that the build artifact was downloaded successfully.
 
 After staging succeeds, inspect the `deploy-production` job.
 
-It should be waiting for approval.
+Because the `production` environment requires reviewer approval, GitHub pauses the job before executing its deployment steps.
 
-Open the workflow run on GitHub and review the pending deployment.
+To approve the deployment:
 
-Approve the production deployment using an authorized reviewer.
+1. Open the workflow run in the repository's **Actions** tab.
+2. Select the pending `deploy-production` job.
+3. Click **Review deployments**.
+4. Select the `production` environment.
+5. Click **Approve and deploy**.
 
-Observe the job resume and complete successfully.
+An authorized reviewer must perform this approval through GitHub's web interface. The workflow cannot approve its own deployment.
+
+After approval:
+
+- The production job resumes.
+- The artifact is downloaded.
+- The deployment target is validated.
+- The simulated production deployment completes.
 
 Verify that the deployment target is `production`.
 

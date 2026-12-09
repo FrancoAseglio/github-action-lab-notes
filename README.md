@@ -43,8 +43,8 @@ All experiments run in your own repository, so you can modify workflows and test
 | 10 | [`gh-action-10-docker-containers`](gh-action-10-docker-containers/README.md) | Running jobs inside Docker containers |
 | 11 | [`gh-action-11-ci-build-lint-test`](gh-action-11-ci-build-lint-test/README.md) | Continuous Integration: build, lint and test |
 | 12 | [`gh-action-12-security`](gh-action-12-security/README.md) | Workflow permissions, secrets and secure authentication |
-| 13 | `gh-action-13` | Continuous Deployment and GitHub environments |
-| Quiz | [`quiz`](quiz/README.md) | Interactive practice for Labs 0–12, with quiz and study modes |
+| 13 | [`gh-action-13-deployment`](gh-action-13-deployment/README.md) | Continuous Deployment and GitHub environments |
+| Quiz | [`quiz`](quiz/README.md) | Interactive practice for Labs, with quiz and study modes |
 
 Suggested order: follow the numbered labs.
 Each lab introduces new concepts and builds on previous examples.
