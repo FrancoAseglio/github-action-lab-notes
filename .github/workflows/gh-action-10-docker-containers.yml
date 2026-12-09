@@ -1,0 +1,108 @@
+name: GH Action 10 - Docker Containers
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gh-action-10-docker-containers/**'
+      - '.github/workflows/gh-action-10-docker-containers.yml'
+
+  pull_request:
+    paths:
+      - 'gh-action-10-docker-containers/**'
+      - '.github/workflows/gh-action-10-docker-containers.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Baseline: run directly on the Ubuntu runner, without a job container.
+  default-runner:
+    runs-on: ubuntu-latest
+    env:
+      # Label the logs so this environment is easy to compare with container-job.
+      LAB_EXECUTION_ENVIRONMENT: runner
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Display environment
+        run: |
+          echo "Execution environment: $LAB_EXECUTION_ENVIRONMENT"
+          echo "Runner: $RUNNER_OS"
+          node --version
+          npm --version
+          node -p "process.platform"
+
+      - name: Install dependencies
+        working-directory: gh-action-10-docker-containers
+        run: npm ci
+
+      - name: Run tests
+        working-directory: gh-action-10-docker-containers
+        run: npm test
+
+  container-job:
+    runs-on: ubuntu-latest
+
+    # The runner still orchestrates this job, but its steps run inside this image.
+    container:
+      image: node:22
+      env:
+        LAB_EXECUTION_ENVIRONMENT: container
+
+    # Start Redis alongside the job container. The service label is its hostname
+    # on the shared Docker network.
+    services:
+      redis:
+        image: redis:7-alpine
+        # Actions waits for this health check before starting the job's steps.
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Display environment
+        run: |
+          echo "Execution environment: $LAB_EXECUTION_ENVIRONMENT"
+          echo "Container image: node:22"
+          node --version
+          npm --version
+          node -p "process.platform"
+
+      # Use Node's built-in TCP client to send Redis PING; no Redis package is needed.
+      - name: Connect to Redis service
+        run: |
+          node <<'NODE'
+          const net = require('node:net');
+
+          const socket = net.createConnection({ host: 'redis', port: 6379 });
+
+          socket.on('connect', () => socket.write('PING\r\n'));
+          socket.on('data', (data) => {
+            const response = data.toString().trim();
+            console.log(`Redis response: ${response}`);
+            socket.end();
+          });
+          socket.on('error', (error) => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          NODE
+
+      - name: Install dependencies
+        working-directory: gh-action-10-docker-containers
+        run: npm ci
+
+      - name: Run tests
+        working-directory: gh-action-10-docker-containers
+        run: npm test
