@@ -1,0 +1,41 @@
+name: GH Action 12 - Security
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gh-action-12-security/**'
+      - '.github/workflows/gh-action-12-security.yml'
+
+  pull_request:
+    paths:
+      - 'gh-action-12-security/**'
+      - '.github/workflows/gh-action-12-security.yml'
+
+  workflow_dispatch:
+
+# GitHub automatically generates a temporary GITHUB_TOKEN for each workflow run.
+#
+# Disable all token permissions by default.
+# Each job must explicitly request only the permissions it needs.
+permissions: {}
+
+jobs:
+  token-permissions:
+    runs-on: ubuntu-latest
+
+    # This job only needs to read repository contents.
+    # All other permissions remain disabled.
+    permissions:
+      contents: read
+
+    steps:
+      - name: Read repository README
+        # GH_TOKEN makes GITHUB_TOKEN available to GitHub CLI.
+        # The token is passed through env instead of being written into the command.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/README.md" \
+            --jq '.name'
