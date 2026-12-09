@@ -1,0 +1,31 @@
+name: GH Action 7 - Reusable Workflows
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gh-action-7-reusable-workflows/**'
+      - '.github/workflows/gh-action-7-reusable-workflows.yml'
+      - '.github/workflows/gh-action-7-reusable-tests.yml'
+
+  pull_request:
+    paths:
+      - 'gh-action-7-reusable-workflows/**'
+      - '.github/workflows/gh-action-7-reusable-workflows.yml'
+      - '.github/workflows/gh-action-7-reusable-tests.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Reusable workflows are called at the job level,
+    # rather than through a step using an action.
+    uses: ./.github/workflows/gh-action-7-reusable-tests.yml
+
+    # Pass values declared under workflow_call.inputs.
+    with:
+      node-version: '22'

@@ -1,0 +1,33 @@
+name: Reusable Node.js Tests
+
+on:
+  # Exposes this workflow so other workflows can call it.
+  # It is not triggered independently by push or workflow_dispatch.
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version used for testing
+        required: true
+        type: string
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      # Read the input supplied by the calling workflow.
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ inputs.node-version }}
+
+      - name: Install dependencies
+        working-directory: gh-action-7-reusable-workflows
+        run: npm ci
+
+      - name: Run tests
+        working-directory: gh-action-7-reusable-workflows
+        run: npm test
