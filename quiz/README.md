@@ -1,6 +1,6 @@
 # GitHub Actions Lab Quiz
 
-An interactive quiz for the completed labs in this repository: true/false,
+An interactive quiz for the labs in this repository: true/false,
 multiple choice, matching, GitHub CLI commands, workflow authoring, and a
 searchable study mode. Plain HTML, CSS and JavaScript. **No build step or npm
 install.**
@@ -16,7 +16,7 @@ to system fonts when offline.
 
 ## Topics
 
-The quiz currently covers Labs 0–11:
+The quiz currently covers Labs 0–12:
 
 1. GitHub Actions fundamentals (Lab 0)
 2. Events and triggers (Lab 1)
@@ -30,6 +30,7 @@ The quiz currently covers Labs 0–11:
 10. Conditional execution (Lab 9)
 11. Docker containers, job environments and service networking (Lab 10)
 12. Continuous Integration with Poetry, Ruff, pytest and package builds (Lab 11)
+13. Workflow permissions, repository secrets and least privilege (Lab 12)
 
 Choose **Browse Question Index** to search and filter the questions by topic
 or knowledge type. Answers and explanations stay hidden until opened.

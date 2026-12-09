@@ -3,7 +3,7 @@
 Hands-on GitHub Actions labs exploring workflow automation, CI/CD and GitHub's automation platform.
 
 Work through workflow triggers, variables, jobs, artifacts, caching, matrix builds,
-reusable workflows, custom actions, security and deployment using practical examples and source code.
+reusable workflows, custom actions, CI and security using practical examples and source code.
 
 Notes from my own learning path. Not perfect, but hopefully useful.
 Issues and PRs welcome!
@@ -41,10 +41,10 @@ All experiments run in your own repository, so you can modify workflows and test
 | 8 | [`gh-action-8-custom-actions`](gh-action-8-custom-actions/README.md) | Creating composite and JavaScript custom actions |
 | 9 | [`gh-action-9-conditional-execution`](gh-action-9-conditional-execution/README.md) | Conditional execution, expressions and status checks |
 | 10 | [`gh-action-10-docker-containers`](gh-action-10-docker-containers/README.md) | Running jobs inside Docker containers |
-| 12 | [`gh-action-11-ci-build-lint-test`](gh-action-11-ci-build-lint-test/README.md) | Continuous Integration: build, lint and test |
-| 13 | `gh-action-12` | Security, permissions, secrets and OIDC |
-| 14 | `gh-action-13` | Continuous Deployment and GitHub environments |
-| Quiz | [`quiz`](quiz/README.md) | Interactive practice for Labs 0–11, with quiz and study modes |
+| 11 | [`gh-action-11-ci-build-lint-test`](gh-action-11-ci-build-lint-test/README.md) | Continuous Integration: build, lint and test |
+| 12 | [`gh-action-12-security`](gh-action-12-security/README.md) | Workflow permissions, secrets and secure authentication |
+| 13 | `gh-action-13` | Continuous Deployment and GitHub environments |
+| Quiz | [`quiz`](quiz/README.md) | Interactive practice for Labs 0–12, with quiz and study modes |
 
 Suggested order: follow the numbered labs.
 Each lab introduces new concepts and builds on previous examples.
