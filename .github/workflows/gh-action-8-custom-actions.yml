@@ -7,12 +7,14 @@ on:
     paths:
       - 'gh-action-8-custom-actions/**'
       - '.github/actions/run-node-tests/**'
+      - '.github/actions/greet/**'
       - '.github/workflows/gh-action-8-custom-actions.yml'
 
   pull_request:
     paths:
       - 'gh-action-8-custom-actions/**'
       - '.github/actions/run-node-tests/**'
+      - '.github/actions/greet/**'
       - '.github/workflows/gh-action-8-custom-actions.yml'
 
   workflow_dispatch:
@@ -33,3 +35,16 @@ jobs:
         uses: ./.github/actions/run-node-tests
         with:
           node-version: '22'
+
+      # Call the JavaScript action and expose its output through the step ID.
+      - name: Create greeting
+        id: greet
+        uses: ./.github/actions/greet
+        with:
+          name: GitHub Actions
+
+      # Pass the action output through an environment variable to the shell.
+      - name: Display greeting
+        env:
+          GREETING: ${{ steps.greet.outputs.greeting }}
+        run: echo "$GREETING"

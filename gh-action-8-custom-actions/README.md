@@ -11,6 +11,7 @@ Understand how to create custom GitHub Actions and reuse them across workflows.
 - Reusable workflows.
 - Custom actions.
 - Composite actions.
+- JavaScript actions.
 - Action metadata (`action.yml`).
 - Inputs and outputs.
 - Local action references.
@@ -23,7 +24,7 @@ GitHub provides existing actions through the GitHub Marketplace and other reposi
 - `actions/setup-node`: configures Node.js.
 - `actions/cache`: caches dependencies.
 
-Instead of repeating several steps in every workflow, you can create your own action and package them into a reusable unit.
+Instead of repeating functionality in every workflow, you can create your own action and package it into a reusable unit.
 
 Custom actions can be implemented in three ways:
 
@@ -31,7 +32,12 @@ Custom actions can be implemented in three ways:
 - **JavaScript actions:** execute custom JavaScript or TypeScript code.
 - **Docker container actions:** execute code inside a Docker container.
 
-This lab focuses on composite actions because they provide a straightforward way to understand action metadata, inputs, outputs and reuse.
+This lab explores two ways to build a custom action:
+
+- The composite action packages existing workflow steps that set up Node.js and run the project tests.
+- The JavaScript action runs a small JavaScript program that accepts a name and returns a greeting.
+
+Both are called as workflow steps and can declare inputs and outputs. A composite action is useful for composing steps; a JavaScript action is useful when the action's behavior is custom code.
 
 ## Workflows vs Actions
 
@@ -223,7 +229,35 @@ Give the action step the ID `test`:
 
 Run the workflow and inspect the output.
 
-### 6. Reuse the Custom Action
+### 6. Define a JavaScript Action
+
+Inspect `.github/actions/greet/action.yml` and `.github/actions/greet/index.js`.
+
+- Identify the input declared in the action metadata.
+- Notice that `runs.using: node24` selects the Node.js runtime for the action.
+- Follow how the JavaScript reads the input from `INPUT_NAME`.
+- See how it writes the result to the file named by `GITHUB_OUTPUT`.
+
+Unlike the composite action, this action's logic is implemented in JavaScript. It uses only Node.js built-in modules, so there is no dependency installation or bundling step.
+
+### 7. Call the JavaScript Action
+
+Inspect `.github/workflows/gh-action-8-custom-actions.yml`.
+
+- Find the step that calls `./.github/actions/greet`.
+- Notice that it is called at the same step level as the composite action.
+- Find the following step that reads the greeting output.
+
+Run the workflow and confirm that it prints the greeting. Then change the `name` input and run it again.
+
+Run the local tests for the JavaScript action, including its invalid-input cases:
+
+```bash
+cd gh-action-8-custom-actions
+npm test
+```
+
+### 8. Reuse the Composite Action
 
 Create another workflow that calls the same local action.
 
@@ -245,4 +279,4 @@ gh run watch
 
 Understand how workflows define automation pipelines, reusable workflows share jobs, and custom actions encapsulate reusable operations.
 
-Learn how composite actions package multiple steps, accept inputs, expose outputs and reduce duplication, while relying on the caller's job environment and prerequisites.
+Learn how composite actions package multiple steps and how JavaScript actions implement custom behavior. Both accept inputs, expose outputs and run as steps within a caller-managed job.

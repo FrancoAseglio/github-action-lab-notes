@@ -2,7 +2,7 @@ window.Quiz.questionData.push({
   "id": "custom-actions",
   "title": "Custom actions",
   "short": "Custom actions",
-  "description": "Composite actions, metadata, inputs, local references, and reuse.",
+  "description": "Composite and JavaScript actions, metadata, inputs, local references, and reuse.",
   "questions": [
     {
       "type": "mcq",
@@ -115,6 +115,22 @@ window.Quiz.questionData.push({
       ],
       "correct": 0,
       "explanation": "The caller passes action inputs through `with` on the step that uses the action. Lab 8 passes `node-version: '22'`.",
+      "assessmentArea": "artifact-application"
+    },
+    {
+      "type": "mcq",
+      "difficulty": "Intermediate",
+      "category": "JavaScript Actions",
+      "source": ".github/actions/greet/action.yml",
+      "prompt": "What does `runs.using: node24` specify for the JavaScript action?",
+      "options": [
+        "The Node.js runtime used to execute the action",
+        "The Node.js version installed for every later workflow step",
+        "The version of the JavaScript action metadata format",
+        "The Node.js version required by the caller's repository"
+      ],
+      "correct": 0,
+      "explanation": "`runs.using` selects the runtime that executes the JavaScript action; it does not set the Node.js version for the caller's other steps.",
       "assessmentArea": "artifact-application"
     },
     {

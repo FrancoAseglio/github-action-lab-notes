@@ -38,10 +38,9 @@ All experiments run in your own repository, so you can modify workflows and test
 | 5 | [`gh-action-5-caching`](gh-action-5-caching/README.md) | Dependency caching and build optimization |
 | 6 | [`gh-action-6-matrix-builds`](gh-action-6-matrix-builds/README.md) | Matrix builds and multiple execution environments |
 | 7 | [`gh-action-7-reusable-workflows`](gh-action-7-reusable-workflows/README.md) | Reusable workflows, inputs, secrets and outputs |
-| 8 | [`gh-action-8-custom-actions`](gh-action-8-custom-actions/README.md) | Creating and using composite custom actions |
+| 8 | [`gh-action-8-custom-actions`](gh-action-8-custom-actions/README.md) | Creating composite and JavaScript custom actions |
 | 9 | [`gh-action-9-conditional-execution`](gh-action-9-conditional-execution/README.md) | Conditional execution, expressions and status checks |
 | 10 | [`gh-action-10-docker-containers`](gh-action-10-docker-containers/README.md) | Running jobs inside Docker containers |
-| 11 | `gh-action-11` | Creating custom JavaScript actions |
 | 12 | `gh-action-12` | Continuous Integration: build, lint and test |
 | 13 | `gh-action-13` | Security, permissions, secrets and OIDC |
 | 14 | `gh-action-14` | Continuous Deployment and GitHub environments |

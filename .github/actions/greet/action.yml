@@ -1,0 +1,15 @@
+name: Greet
+description: Create a greeting using JavaScript
+
+inputs:
+  name:
+    description: Name to greet
+    required: true
+
+outputs:
+  greeting:
+    description: Greeting for the supplied name
+
+runs:
+  using: node24
+  main: index.js
