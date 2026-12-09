@@ -39,3 +39,27 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/contents/README.md" \
             --jq '.name'
+    
+      - name: Test denied issue creation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # An empty title makes this an invalid request:
+          # even if permissions were accidentally granted, no issue is created.
+          if response=$(gh api \
+            -X POST "repos/$GITHUB_REPOSITORY/issues" \
+            -f title= \
+            -f body="Permission test" 2>&1); then
+            echo "::error::The request unexpectedly succeeded."
+            exit 1
+          else
+            printf '%s\n' "$response"
+
+            if [[ "$response" == *"HTTP 403"* ]]; then
+              echo "Request rejected as expected: missing issues:write permission."
+            else
+              echo "::error::Unexpected API error. Check the response above."
+              exit 1
+            fi
+          fi
+

@@ -40,7 +40,8 @@ jobs:
       contents: read
 ```
 
-Workflow-level permissions establish the default permission set for jobs.    
+Workflow-level permissions establish the default permission set for jobs.
+
 A job can define its own permissions to request a more specific set of access rights.
 
 When a job declares its own permissions, unspecified permissions are set to `none`.
@@ -54,7 +55,7 @@ The `contents` permission controls access to repository contents.
 - `read`: allows retrieving repository contents.
 - `write`: also allows modifying repository contents.
 
-In this lab, `contents: read` is sufficient because the job only retrieves the repository README through the GitHub API.
+In this lab, `contents: read` is sufficient because the job retrieves the repository README through the GitHub API.
 
 ### Using GITHUB_TOKEN with GitHub CLI
 
@@ -80,34 +81,46 @@ Passing the token through an environment variable avoids placing its value direc
 
 ## Experiments
 
-### 1. Grant Read Access
+### 1. Verify Read Access
 
 Inspect `.github/workflows/gh-action-12-security.yml`.
 
 - Find the workflow-level `permissions: {}` declaration.
 - Find the job-level `contents: read` permission.
-- Run the workflow and verify that the GitHub API request succeeds.
+- Run the workflow.
+- Verify that the GitHub API request succeeds and prints `README.md`.
 
-### 2. Remove Read Access
+### 2. Verify Restricted Permissions
 
-Change the job permission:
+The `token-permissions` job also attempts to create an issue using the GitHub API.
 
-```yaml
-permissions:
-  contents: none
-```
+The request requires the `issues: write` permission, which the job does not have.
 
-Run the workflow again.
+Run the workflow and inspect the logs.
 
-Observe that the GitHub API request fails because the job no longer has permission to read repository contents.
+Expected result:
 
-Restore `contents: read` afterwards.
+- The API request is rejected with HTTP 403.
+- The workflow handles this expected rejection.
+- The job completes successfully.
+- No issue is created.
+
+The step captures the API error instead of allowing the command failure to terminate the script.    
+It checks for HTTP 403 and treats that response as the expected result. Any other response causes the step to fail.
+
+This demonstrates that a job cannot perform an operation for which its token lacks permission.
 
 ### 3. Compare Workflow and Job Permissions
 
-Experiment with moving `contents: read` from the job level to the workflow level.
+Move `contents: read` from the job-level `permissions` block to the workflow-level `permissions` block.
 
-Observe how permissions are applied and why job-level permissions allow different jobs to have different access.
+Remove the job-level `permissions` block entirely, then run the workflow again.
+
+Observe that the job inherits the workflow-level permissions.
+
+This demonstrates the difference between workflow defaults and job-specific permissions.
+
+Remember: when a job declares its own permissions, unspecified permissions are set to `none`.
 
 ## Run the Workflow
 
