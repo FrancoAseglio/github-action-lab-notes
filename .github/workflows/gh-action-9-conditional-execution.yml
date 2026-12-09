@@ -1,0 +1,58 @@
+name: GH Action 9 - Conditional Execution
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gh-action-9-conditional-execution/**'
+      - '.github/workflows/gh-action-9-conditional-execution.yml'
+
+  pull_request:
+    paths:
+      - 'gh-action-9-conditional-execution/**'
+      - '.github/workflows/gh-action-9-conditional-execution.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+
+    steps:
+      # This step runs for every event that triggers the workflow.
+      - name: Display event information
+        run: |
+          echo "Event: $GITHUB_EVENT_NAME"
+
+      # The step runs only when both conditions are true
+      - name: Run only for pushes to main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: echo "This step runs for pushes to main."
+
+  # Skip the entire job unless the workflow was started manually.
+  manual-only:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Report manual dispatch
+        run: echo "This job runs only when manually dispatched."
+
+  # Wait for prepare, but run even if that job fails or is skipped.
+  summary:
+    needs: prepare
+    if: always()
+    runs-on: ubuntu-latest
+
+    steps:
+      # The needs context exposes the result of dependent jobs.
+      # Possible values: success, failure, cancelled or skipped.
+      - name: Report prepare job result
+        env:
+          PREPARE_RESULT: ${{ needs.prepare.result }}
+        run: |
+          echo "Prepare job result: $PREPARE_RESULT"

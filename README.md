@@ -38,13 +38,14 @@ All experiments run in your own repository, so you can modify workflows and test
 | 5 | [`gh-action-5-caching`](gh-action-5-caching/README.md) | Dependency caching and build optimization |
 | 6 | [`gh-action-6-matrix-builds`](gh-action-6-matrix-builds/README.md) | Matrix builds and multiple execution environments |
 | 7 | [`gh-action-7-reusable-workflows`](gh-action-7-reusable-workflows/README.md) | Reusable workflows, inputs, secrets and outputs |
-| 8 | `gh-action-8` | Conditional execution, expressions and status checks |
-| 9 | `gh-action-9` | Running jobs inside Docker containers |
-| 10 | `gh-action-10` | Creating custom JavaScript and composite actions |
-| 11 | `gh-action-11` | Continuous Integration: build, lint and test |
-| 12 | `gh-action-12` | Continuous Deployment and GitHub environments |
+| 8 | [`gh-action-8-custom-actions`](gh-action-8-custom-actions/README.md) | Creating and using composite custom actions |
+| 9 | [`gh-action-9-conditional-execution`](gh-action-9-conditional-execution/README.md) | Conditional execution, expressions and status checks |
+| 10 | `gh-action-10` | Running jobs inside Docker containers |
+| 11 | `gh-action-11` | Creating custom JavaScript actions |
+| 12 | `gh-action-12` | Continuous Integration: build, lint and test |
 | 13 | `gh-action-13` | Security, permissions, secrets and OIDC |
-| Quiz | [`quiz`](quiz/README.md) | Interactive practice for Labs 0–8, with quiz and study modes |
+| 14 | `gh-action-14` | Continuous Deployment and GitHub environments |
+| Quiz | [`quiz`](quiz/README.md) | Interactive practice for Labs 0–9, with quiz and study modes |
 
 Suggested order: follow the numbered labs.
 Each lab introduces new concepts and builds on previous examples.

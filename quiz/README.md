@@ -16,7 +16,7 @@ to system fonts when offline.
 
 ## Topics
 
-The quiz covers the nine labs currently in the repository:
+The quiz currently covers Labs 0–9:
 
 1. GitHub Actions fundamentals (Lab 0)
 2. Events and triggers (Lab 1)
@@ -27,11 +27,10 @@ The quiz covers the nine labs currently in the repository:
 7. Matrix builds (Lab 6)
 8. Reusable workflows (Lab 7)
 9. Custom actions (Lab 8)
+10. Conditional execution (Lab 9)
 
-Later topics listed in the repository README are not included until their lab
-materials are available. Choose **Browse Question Index** to search and filter
-the questions by topic or knowledge type. Answers and explanations stay hidden
-until opened.
+Choose **Browse Question Index** to search and filter the questions by topic
+or knowledge type. Answers and explanations stay hidden until opened.
 
 On the start screen, select the difficulty levels and lab topics to include.
 During an active quiz, use the top-left icon to return home; you'll be asked to
