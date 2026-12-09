@@ -50,7 +50,7 @@ The cache lifecycle consists of three main operations:
 3. **Save:** If no exact cache match exists, `actions/cache` saves the configured files after a successful job.
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["Workflow run starts"] --> B["New GitHub runner"]
     B --> C["Restore npm cache"]
     C --> D{"Matching cache found?"}

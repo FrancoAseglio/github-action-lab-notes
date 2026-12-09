@@ -22,7 +22,7 @@ GitHub Actions combines these values and generates a separate job for each combi
 For example, two Node.js versions and two operating systems generate four jobs:
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["Matrix Strategy"] --> B["Node.js: 22, 24"]
     A --> C["OS: Ubuntu, Windows"]
 

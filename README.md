@@ -37,9 +37,9 @@ All experiments run in your own repository, so you can modify workflows and test
 | 4 | [`gh-action-4-artifacts`](gh-action-4-artifacts/README.md) | Workflow artifacts, uploading and downloading files |
 | 5 | [`gh-action-5-caching`](gh-action-5-caching/README.md) | Dependency caching and build optimization |
 | 6 | [`gh-action-6-matrix-builds`](gh-action-6-matrix-builds/README.md) | Matrix builds and multiple execution environments |
-| 7 | `gh-action-7` | Conditional execution, expressions and status checks |
-| 8 | `gh-action-8` | Running jobs inside Docker containers |
-| 9 | `gh-action-9` | Reusable workflows and workflow composition |
+| 7 | [`gh-action-7-reusable-workflows`](gh-action-7-reusable-workflows/README.md) | Reusable workflows, inputs, secrets and outputs |
+| 8 | `gh-action-8` | Conditional execution, expressions and status checks |
+| 9 | `gh-action-9` | Running jobs inside Docker containers |
 | 10 | `gh-action-10` | Creating custom JavaScript and composite actions |
 | 11 | `gh-action-11` | Continuous Integration: build, lint and test |
 | 12 | `gh-action-12` | Continuous Deployment and GitHub environments |
