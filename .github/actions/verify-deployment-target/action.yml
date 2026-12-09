@@ -1,0 +1,22 @@
+name: Verify Deployment Target
+description: Check that a deployment target is configured.
+
+inputs:
+  target:
+    description: Deployment target from the GitHub Environment.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Validate deployment target
+      env:
+        DEPLOY_TARGET: ${{ inputs.target }}
+      shell: bash
+      run: |
+        if [[ -z "$DEPLOY_TARGET" ]]; then
+          echo "::error::DEPLOY_TARGET is not configured."
+          exit 1
+        fi
+
+        echo "Deployment target: $DEPLOY_TARGET"

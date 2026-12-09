@@ -1,0 +1,125 @@
+name: GH Action 13 - Continuous Deployment
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gh-action-13-deployment/**'
+      - '.github/actions/verify-deployment-target/**'
+      - '.github/workflows/gh-action-13-deployment.yml'
+
+  pull_request:
+    paths:
+      - 'gh-action-13-deployment/**'
+      - '.github/actions/verify-deployment-target/**'
+      - '.github/workflows/gh-action-13-deployment.yml'
+
+  workflow_dispatch:
+
+# Disable all token permissions by default.
+# Each job must explicitly request only what it needs.
+permissions: {}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Simulate build
+        run: |
+          echo "Building application..."
+          mkdir -p build
+          echo "Application build successful." > build/app.txt
+          cat build/app.txt
+
+      - name: Simulate tests
+        run: |
+          echo "Running tests..."
+          test -s build/app.txt
+          echo "Tests passed."
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: application-build
+          path: build/app.txt
+          retention-days: 1
+
+  deploy-staging:
+    runs-on: ubuntu-latest
+    needs: validate
+    if: github.ref == 'refs/heads/main'
+
+    # Associate this job with the staging environment.
+    environment: staging
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v6
+        with:
+          name: application-build
+          path: deployment
+
+      # Reuse the local composite action to validate the environment variable.
+      - name: Verify deployment target
+        uses: ./.github/actions/verify-deployment-target
+        with:
+          target: ${{ vars.DEPLOY_TARGET }}
+
+      - name: Deploy to staging
+        env:
+          DEPLOY_TARGET: ${{ vars.DEPLOY_TARGET }}
+        run: |
+          echo "Deploying application..."
+          echo "Environment: $DEPLOY_TARGET"
+          cat deployment/app.txt
+          echo "Staging deployment successful."
+
+  deploy-production:
+    runs-on: ubuntu-latest
+    needs: deploy-staging
+    if: github.ref == 'refs/heads/main'
+
+    # This environment requires manual approval.
+    environment: production
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v6
+        with:
+          name: application-build
+          path: deployment
+
+      # Reuse the same action with the production environment variable.
+      - name: Verify deployment target
+        uses: ./.github/actions/verify-deployment-target
+        with:
+          target: ${{ vars.DEPLOY_TARGET }}
+
+      - name: Deploy to production
+        env:
+          DEPLOY_TARGET: ${{ vars.DEPLOY_TARGET }}
+        run: |
+          echo "Deploying application..."
+          echo "Environment: $DEPLOY_TARGET"
+          cat deployment/app.txt
+          echo "Production deployment successful."
