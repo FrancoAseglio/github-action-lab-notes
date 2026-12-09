@@ -1,0 +1,8 @@
+{
+  "name": "gh-action-8-custom-actions",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,35 @@
+name: GH Action 8 - Custom Actions
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gh-action-8-custom-actions/**'
+      - '.github/actions/run-node-tests/**'
+      - '.github/workflows/gh-action-8-custom-actions.yml'
+
+  pull_request:
+    paths:
+      - 'gh-action-8-custom-actions/**'
+      - '.github/actions/run-node-tests/**'
+      - '.github/workflows/gh-action-8-custom-actions.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      # Call the composite action and pass its input.
+      - name: Run Node.js tests
+        uses: ./.github/actions/run-node-tests
+        with:
+          node-version: '22'

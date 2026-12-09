@@ -1,0 +1,26 @@
+name: Run Node.js Tests
+description: Set up Node.js, install dependencies and run tests
+
+inputs:
+  node-version:
+    description: Node.js version used for testing
+    required: true
+    default: '22'
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v6
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Install dependencies
+      working-directory: gh-action-8-custom-actions
+      shell: bash
+      run: npm ci
+
+    - name: Run tests
+      working-directory: gh-action-8-custom-actions
+      shell: bash
+      run: npm test
