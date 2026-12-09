@@ -79,6 +79,57 @@ GitHub CLI automatically uses `GH_TOKEN` to authenticate API requests.
 
 Passing the token through an environment variable avoids placing its value directly into the command.
 
+## Repository Secrets
+
+Repository secrets allow sensitive values to be stored securely in GitHub and used by workflows.
+
+Examples include:
+
+- API keys.
+- Deployment credentials.
+- Access tokens.
+- External service credentials.
+
+Secrets are configured in the repository under:
+
+**Settings → Secrets and variables → Actions**
+
+A workflow accesses a secret through the `secrets` context:
+
+```yaml
+env:
+  LAB_DEMO_SECRET: ${{ secrets.LAB_DEMO_SECRET }}
+```
+
+The secret is passed to the step as an environment variable.
+
+This allows commands in that step to use the value without hardcoding it into the workflow.
+
+### Handling Secrets Safely
+
+Secrets should never be printed in workflow logs.
+
+GitHub attempts to mask secret values in logs, but masking should not be treated as a security mechanism.
+
+Instead, check whether a secret is available without displaying its value:
+
+```yaml
+- name: Check repository secret
+  env:
+    LAB_DEMO_SECRET: ${{ secrets.LAB_DEMO_SECRET }}
+  run: |
+    if [[ -n "$LAB_DEMO_SECRET" ]]; then
+      echo "Repository secret is available."
+    else
+      echo "::error::Repository secret is missing."
+      exit 1
+    fi
+```
+
+Workflows triggered by pull requests from forks do not receive repository secrets by default.
+
+This prevents untrusted pull request code from accessing sensitive repository credentials.
+
 ## Experiments
 
 ### 1. Verify Read Access
@@ -100,7 +151,7 @@ Run the workflow and inspect the logs.
 
 Expected result:
 
-- The API request is rejected with HTTP 403.
+- `Resource not accessible by integration (HTTP 403)`.
 - The workflow handles this expected rejection.
 - The job completes successfully.
 - No issue is created.
@@ -122,6 +173,31 @@ This demonstrates the difference between workflow defaults and job-specific perm
 
 Remember: when a job declares its own permissions, unspecified permissions are set to `none`.
 
+### 4. Use a Repository Secret
+
+Create a repository secret named `LAB_DEMO_SECRET`.
+
+- Open repository Settings.
+- Navigate to Secrets and variables → Actions.
+- Add the secret with a harmless dummy value.
+- Inspect the `repository-secrets` job in the workflow.
+- Run the workflow.
+
+Expected result:
+
+- The job receives the repository secret.
+- The step checks whether the secret is available.
+- The logs display `Repository secret is available.`
+- The actual secret value is never printed.
+
+### 5. Observe Secret Availability
+
+The workflow skips the secrets job for pull requests originating from forks.
+
+Understand why GitHub restricts access to repository secrets in these workflows.
+
+Do not attempt to expose secrets to untrusted pull request code.
+
 ## Run the Workflow
 
 The workflow runs on pushes to `main` and pull requests that change this lab or its workflow. It can also be started manually:
@@ -136,6 +212,7 @@ gh run view --log
 ## Expected Result
 
 Understand how GitHub creates `GITHUB_TOKEN`, how workflow and job permissions control its access,    
-and why granting only the permissions a job needs is an important security practice.
+how repository secrets are passed safely to workflow steps,    
+and why granting only the permissions and credentials a job needs is an important security practice.
 
-Further experiments in this lab will cover secrets, untrusted input and OIDC.
+Further experiments in this lab will cover untrusted input and OIDC.

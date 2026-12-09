@@ -39,7 +39,7 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/contents/README.md" \
             --jq '.name'
-    
+        
       - name: Test denied issue creation
         env:
           GH_TOKEN: ${{ github.token }}
@@ -63,3 +63,27 @@ jobs:
             fi
           fi
 
+  repository-secrets:
+    runs-on: ubuntu-latest
+
+    # This job does not need GITHUB_TOKEN permissions.
+    permissions: {}
+
+    # Secrets are not available to workflows triggered by pull requests from forks. 
+    # Skip this job for those pull requests.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+
+    steps:
+      - name: Check repository secret
+        # Pass the repository secret through an environment variable.
+        env:
+          LAB_DEMO_SECRET: ${{ secrets.LAB_DEMO_SECRET }}
+        run: |
+          # Check whether the secret is available.
+          # Never print the secret value.
+          if [[ -n "$LAB_DEMO_SECRET" ]]; then
+            echo "Repository secret is available."
+          else
+            echo "::error::Repository secret is missing."
+            exit 1
+          fi
