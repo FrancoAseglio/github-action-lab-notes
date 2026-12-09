@@ -1,0 +1,54 @@
+name: GH Action 11 - CI Build, Lint and Test
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gh-action-11-ci-build-lint-test/**'
+      - '.github/workflows/gh-action-11-ci-build-lint-test.yml'
+
+  pull_request:
+    paths:
+      - 'gh-action-11-ci-build-lint-test/**'
+      - '.github/workflows/gh-action-11-ci-build-lint-test.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: gh-action-11-ci-build-lint-test
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.15'
+
+      - name: Install Poetry
+        run: pipx install poetry==2.5.2
+
+      - name: Install dependencies
+        run: poetry install --no-interaction
+
+      - name: Lint
+        run: poetry run ruff check .
+
+      - name: Check formatting
+        run: poetry run ruff format --check .
+
+      - name: Run tests
+        run: poetry run pytest
+
+      - name: Build package
+        run: poetry build

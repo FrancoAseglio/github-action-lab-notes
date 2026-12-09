@@ -1,0 +1,31 @@
+[project]
+name = "task-manager"
+version = "0.1.0"
+description = "A small task manager for the GitHub Actions CI lab"
+authors = [
+    { name = "Lab Author" }
+]
+requires-python = ">=3.15,<4.0"
+
+[tool.poetry]
+packages = [
+    { include = "task_manager", from = "src" }
+]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "*"
+ruff = "*"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

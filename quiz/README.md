@@ -16,7 +16,7 @@ to system fonts when offline.
 
 ## Topics
 
-The quiz currently covers Labs 0–10:
+The quiz currently covers Labs 0–11:
 
 1. GitHub Actions fundamentals (Lab 0)
 2. Events and triggers (Lab 1)
@@ -29,6 +29,7 @@ The quiz currently covers Labs 0–10:
 9. Custom actions (Lab 8)
 10. Conditional execution (Lab 9)
 11. Docker containers, job environments and service networking (Lab 10)
+12. Continuous Integration with Poetry, Ruff, pytest and package builds (Lab 11)
 
 Choose **Browse Question Index** to search and filter the questions by topic
 or knowledge type. Answers and explanations stay hidden until opened.

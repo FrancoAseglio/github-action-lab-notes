@@ -51,9 +51,17 @@ coverage/
 # Python
 __pycache__/
 *.py[cod]
+*.egg-info/
+
+# Python environments
 .venv/
 venv/
+
+# Python tools
 .pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # ==============================
 # Local tooling
