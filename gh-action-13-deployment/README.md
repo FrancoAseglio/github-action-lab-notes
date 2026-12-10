@@ -15,6 +15,7 @@ Explore GitHub Environments, environment-specific variables, deployment protecti
 - Job dependencies with `needs`.
 - Workflow artifacts and artifact promotion.
 - Composite actions.
+- Deployment concurrency and job timeouts.
 - Deployment workflow execution.
 
 ## What Is Continuous Deployment?
@@ -273,6 +274,33 @@ This job runs automatically after validation on `main`.
 
 Production deployment cannot proceed until its environment protection requirements are satisfied.
 
+### Deployment Concurrency
+
+Two pushes to `main` in quick succession start two workflow runs.
+Without coordination, both could deploy to the same environment at the same time.
+
+Each deployment job declares a `concurrency` group:
+
+```yaml
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+```
+
+- Jobs in the same group never run at the same time, even across different workflow runs.
+- `cancel-in-progress: false` lets a running deployment finish rather than being interrupted halfway.
+- While one job runs, a newer job in the same group waits. If another run arrives, it replaces the waiting one, so only the latest pending deployment is kept.
+
+For deployments, interrupting a job can leave an environment half updated, so `cancel-in-progress: false` is usually the safer choice.
+For CI checks on pull requests, `cancel-in-progress: true` is common, because only the latest commit matters.
+
+### Job Timeouts
+
+Each job sets `timeout-minutes: 10`.
+
+The default timeout is 6 hours. A hung deployment script would otherwise hold the concurrency group and block every later deployment.
+Time spent waiting for environment approval does not count toward the job timeout.
+
 ## Experiments
 
 ### 1. Configure GitHub Environments
@@ -414,6 +442,27 @@ Expected result:
 - `deploy-production` is skipped.
 
 This verifies that pull requests can validate changes without triggering deployments.
+
+### 8. Observe Deployment Concurrency
+
+The staging deployment finishes in seconds, so first make it slow enough to observe.
+Temporarily add a line to the `Deploy to staging` step:
+
+```yaml
+sleep 90
+```
+
+Then push three small commits to `main` that change this lab, about 30 seconds apart.
+
+- The first run's `deploy-staging` job starts and keeps running.
+- The second run's `deploy-staging` job shows as pending, waiting for the group `deploy-staging`.
+- When the third run arrives, the second run's pending job is cancelled and the third one waits instead.
+- When the first deployment finishes, the third one runs.
+
+Then change `cancel-in-progress` to `true` for `deploy-staging` and repeat.
+Observe that the running staging deployment is now cancelled as soon as a newer one arrives.
+
+Remove the `sleep` and change `cancel-in-progress` back to `false` after the experiment.
 
 ## Useful Commands
 

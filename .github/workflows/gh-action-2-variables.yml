@@ -42,10 +42,17 @@ jobs:
           echo "Log level: $LOG_LEVEL"
 
       - name: Display GitHub context
+        # Pass context values through env instead of writing ${{ }} inside run.
+        # ${{ }} is substituted into the script text before the shell runs it,
+        # so untrusted values could become shell code (see Lab 12).
+        env:
+          REPOSITORY: ${{ github.repository }}
+          REF: ${{ github.ref }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          echo "Repository: ${{ github.repository }}"
-          echo "Branch/Ref: ${{ github.ref }}"
-          echo "Event: ${{ github.event_name }}"
+          echo "Repository: $REPOSITORY"
+          echo "Branch/Ref: $REF"
+          echo "Event: $EVENT_NAME"
 
       - name: Read repository variable
         # Step-level variable populated from a repository variable
@@ -77,5 +84,7 @@ jobs:
 
       - name: Read step output
         # Reads the "message" output from the "generate" step
+        env:
+          MESSAGE: ${{ steps.generate.outputs.message }}
         run: |
-          echo "Previous step said: ${{ steps.generate.outputs.message }}"
+          echo "Previous step said: $MESSAGE"

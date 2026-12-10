@@ -57,6 +57,18 @@ Inspect the `github` context values:
 
 Compare their values when running the workflow through different events.
 
+The workflow passes these values to the shell through `env` rather than writing `${{ github.ref }}` directly inside `run`:
+
+```yaml
+env:
+  REF: ${{ github.ref }}
+run: echo "Branch/Ref: $REF"
+```
+
+`${{ }}` expressions are substituted into the script text before the shell runs it.
+If a value comes from user-controlled input, such as a branch name or pull request title, it could inject shell commands.
+An environment variable is always treated as data. Lab 12 covers this in detail.
+
 ### 3. Repository variables
 
 Create a repository variable:
@@ -88,6 +100,8 @@ Access it from the next step using:
 ```yaml
 ${{ steps.generate.outputs.message }}
 ```
+
+The next step maps it to an environment variable (`MESSAGE`) before printing it, following the same rule as above.
 
 ## Useful commands
 

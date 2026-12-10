@@ -31,7 +31,7 @@ The quiz currently covers Labs 0–13:
 11. Docker containers, job environments and service networking (Lab 10)
 12. Continuous Integration with Poetry, Ruff, pytest and package builds (Lab 11)
 13. Workflow permissions, repository secrets and least privilege (Lab 12)
-14. Continuous Deployment with GitHub Environments and artifact promotion (Lab 13)
+14. Continuous Deployment with GitHub Environments, artifact promotion and deployment concurrency (Lab 13)
 
 Choose **Browse Question Index** to search and filter the questions by topic
 or knowledge type. Answers and explanations stay hidden until opened.

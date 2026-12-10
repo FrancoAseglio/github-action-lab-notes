@@ -25,6 +25,9 @@ jobs:
   validate:
     runs-on: ubuntu-latest
 
+    # Fail fast if a step hangs instead of waiting for the 6-hour default.
+    timeout-minutes: 10
+
     permissions:
       contents: read
 
@@ -46,7 +49,7 @@ jobs:
           echo "Tests passed."
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: application-build
           path: build/app.txt
@@ -60,6 +63,15 @@ jobs:
     # Associate this job with the staging environment.
     environment: staging
 
+    # Only one staging deployment may run at a time.
+    # cancel-in-progress: false lets a running deployment finish;
+    # a newer run waits, and only the latest waiting run is kept.
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
+
+    timeout-minutes: 10
+
     permissions:
       contents: read
 
@@ -68,7 +80,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Download build artifact
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: application-build
           path: deployment
@@ -96,6 +108,14 @@ jobs:
     # This environment requires manual approval.
     environment: production
 
+    # Only one production deployment may run at a time.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+
+    # Time spent waiting for approval does not count toward this limit.
+    timeout-minutes: 10
+
     permissions:
       contents: read
 
@@ -104,7 +124,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Download build artifact
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: application-build
           path: deployment

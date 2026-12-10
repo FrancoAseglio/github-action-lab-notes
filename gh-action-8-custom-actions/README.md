@@ -132,7 +132,7 @@ Inspect `.github/actions/run-node-tests/action.yml`.
 
 - Identify the action metadata.
 - Inspect `runs.using: composite`.
-- Identify the declared input.
+- Identify the declared inputs: `node-version` and `working-directory`.
 - Inspect how existing actions and shell commands are combined into one action.
 
 A composite action packages multiple steps into a reusable unit.
@@ -144,7 +144,7 @@ Inspect `.github/workflows/gh-action-8-custom-actions.yml`.
 - Identify the checkout step.
 - Identify the local action reference.
 - Notice that `uses` is defined at the step level.
-- Observe how the input is passed using `with`.
+- Observe how the inputs are passed using `with`.
 
 The workflow calls the action using its repository-relative path:
 
@@ -155,6 +155,17 @@ uses: ./.github/actions/run-node-tests
 The checkout step must execute before the custom action because the action runs `npm ci` and `npm test` against files in the repository.
 
 The custom action does not automatically check out the source code.
+
+The action does not hardcode which project to test. The caller passes the directory through the `working-directory` input:
+
+```yaml
+with:
+  node-version: '22'
+  working-directory: gh-action-8-custom-actions
+```
+
+Inside the action, each `run` step uses `working-directory: ${{ inputs.working-directory }}`.
+Because the path is an input, any workflow can reuse the action for a different Node.js project.
 
 ### 3. Pass Inputs
 
@@ -214,7 +225,9 @@ In the caller workflow, add another step after the action:
 
 ```yaml
 - name: Display action output
-  run: echo "Node.js version: ${{ steps.test.outputs.node-version }}"
+  env:
+    NODE_VERSION: ${{ steps.test.outputs.node-version }}
+  run: echo "Node.js version: $NODE_VERSION"
 ```
 
 Give the action step the ID `test`:
@@ -225,6 +238,7 @@ Give the action step the ID `test`:
   uses: ./.github/actions/run-node-tests
   with:
     node-version: '22'
+    working-directory: gh-action-8-custom-actions
 ```
 
 Run the workflow and inspect the output.
@@ -263,6 +277,7 @@ Create another workflow that calls the same local action.
 
 - Use a different workflow trigger.
 - Pass a different Node.js version.
+- Point `working-directory` at another Node.js project, for example `gh-action-7-reusable-workflows`.
 - Keep the action implementation unchanged.
 - Compare the two workflow executions.
 

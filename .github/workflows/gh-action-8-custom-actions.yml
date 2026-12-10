@@ -30,11 +30,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      # Call the composite action and pass its input.
+      # Call the composite action and pass its inputs.
       - name: Run Node.js tests
         uses: ./.github/actions/run-node-tests
         with:
           node-version: '22'
+          working-directory: gh-action-8-custom-actions
 
       # Call the JavaScript action and expose its output through the step ID.
       - name: Create greeting

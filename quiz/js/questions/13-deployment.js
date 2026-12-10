@@ -156,7 +156,7 @@ window.Quiz.questionData.push({
         },
         {
           "label": "Downloads the shared artifact",
-          "pattern": "actions/download-artifact@v6"
+          "pattern": "actions/download-artifact@v\\d+"
         },
         {
           "label": "Uses the expected artifact name",
@@ -171,8 +171,24 @@ window.Quiz.questionData.push({
           "pattern": "\\$\\{\\{\\s*vars\\.DEPLOY_TARGET\\s*\\}\\}"
         }
       ],
-      "canonicalAnswer": "deploy-staging:\n  runs-on: ubuntu-latest\n  needs: validate\n  if: github.ref == 'refs/heads/main'\n  environment: staging\n  steps:\n    - uses: actions/checkout@v6\n    - uses: actions/download-artifact@v6\n      with:\n        name: application-build\n        path: deployment\n    - uses: ./.github/actions/verify-deployment-target\n      with:\n        target: ${{ vars.DEPLOY_TARGET }}",
+      "canonicalAnswer": "deploy-staging:\n  runs-on: ubuntu-latest\n  needs: validate\n  if: github.ref == 'refs/heads/main'\n  environment: staging\n  steps:\n    - uses: actions/checkout@v6\n    - uses: actions/download-artifact@v8\n      with:\n        name: application-build\n        path: deployment\n    - uses: ./.github/actions/verify-deployment-target\n      with:\n        target: ${{ vars.DEPLOY_TARGET }}",
       "explanation": "The staging job waits for validation, uses the environment association, downloads the existing build artifact, and calls the local composite action with the environment variable.",
+      "assessmentArea": "artifact-application"
+    },
+    {
+      "type": "mcq",
+      "difficulty": "Intermediate",
+      "category": "Deployment Concurrency",
+      "source": ".github/workflows/gh-action-13-deployment.yml",
+      "prompt": "In Lab 13, a staging deployment is running when two newer workflow runs reach `deploy-staging`. With `concurrency.group: deploy-staging` and `cancel-in-progress: false`, what happens?",
+      "options": [
+        "The running deployment finishes; the older pending run is cancelled and only the newest one waits",
+        "All three deployments run in parallel",
+        "The running deployment is cancelled immediately",
+        "Both newer runs wait and then deploy one after the other"
+      ],
+      "correct": 0,
+      "explanation": "A concurrency group allows one running job and at most one pending job. `cancel-in-progress: false` protects the running deployment, and a newer pending job replaces an older pending one.",
       "assessmentArea": "artifact-application"
     }
   ]
