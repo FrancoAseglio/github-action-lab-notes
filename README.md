@@ -79,10 +79,12 @@ git --version
 ```text
 .
 ├── .github/
-│   └── workflows/
-│       ├── gh-action-0-hello-world.yml
-│       ├── gh-action-N-blablabla.yml
-│       └── ...
+│   ├── actions/                    # Local custom actions (Labs 8 and 13)
+│   ├── workflows/
+│   │   ├── gh-action-0-hello-world.yml
+│   │   ├── gh-action-N-<topic>.yml
+│   │   └── ...
+│   └── dependabot.yml              # Keeps action versions updated (Lab 12)
 │
 ├── gh-action-0/
 │   ├── README.md
@@ -91,8 +93,10 @@ git --version
 │
 ├── gh-action-1-events/
 │   └── README.md
-├── gh-action-N-blablabla/
+├── gh-action-N-<topic>/
 │   └── README.md
+│
+├── quiz/                           # Interactive quiz (open quiz/index.html)
 │
 ├── .gitignore
 ├── LICENSE

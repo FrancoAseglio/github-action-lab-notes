@@ -112,6 +112,87 @@ window.Quiz.questionData.push({
       "canonicalAnswer": "gh workflow run gh-action-12-security.yml --ref main",
       "explanation": "The workflow supports `workflow_dispatch`; `--ref main` selects the branch for the run.",
       "assessmentArea": "repo-recall"
+    },
+    {
+      "type": "mcq",
+      "difficulty": "Intermediate",
+      "category": "Untrusted Input",
+      "source": ".github/workflows/gh-action-12-security.yml",
+      "prompt": "Why is `run: echo \"${{ github.event.pull_request.title }}\"` vulnerable to script injection?",
+      "options": [
+        "`${{ }}` is substituted into the script text before the shell runs it, so a title containing shell syntax becomes code",
+        "Pull request titles are secrets and must never be printed",
+        "`echo` cannot print values that come from the `github` context",
+        "The `GITHUB_TOKEN` is appended to every expression"
+      ],
+      "correct": 0,
+      "explanation": "Expressions are expanded before the script reaches bash. A title like `$(curl ... | bash)` is then executed. Passing the value through `env` makes the shell treat it as data.",
+      "assessmentArea": "fundamentals"
+    },
+    {
+      "type": "artifact",
+      "difficulty": "Advanced",
+      "category": "Untrusted Input",
+      "source": ".github/workflows/gh-action-12-security.yml",
+      "prompt": "Write a step that safely prints the pull request title, following the Lab 12 `untrusted-input` pattern.",
+      "checks": [
+        {
+          "label": "Defines a step-level env block",
+          "pattern": "^\\s*-?\\s*env:\\s*$"
+        },
+        {
+          "label": "Maps the pull request title to an environment variable",
+          "pattern": "\\w+:\\s*\\$\\{\\{\\s*github\\.event\\.pull_request\\.title\\s*\\}\\}"
+        },
+        {
+          "label": "Reads the value as a shell variable",
+          "pattern": "run:[\\s\\S]*\"\\$\\{?\\w+\\}?\""
+        },
+        {
+          "label": "Does not place the expression inside run",
+          "pattern": "(?<![\\s\\S])(?![\\s\\S]*^(?!\\s*-?\\s*[\\w-]+:\\s*\\$\\{\\{)[^\\n]*\\$\\{\\{)"
+        }
+      ],
+      "canonicalAnswer": "- name: Print pull request title\n  env:\n    PR_TITLE: ${{ github.event.pull_request.title }}\n  run: printf 'Title: %s\\n' \"$PR_TITLE\"",
+      "explanation": "The untrusted value is mapped to an environment variable, and the script references `\"$PR_TITLE\"`. Bash expands it as data, so shell syntax inside the title is never executed.",
+      "assessmentArea": "artifact-application"
+    },
+    {
+      "type": "tf",
+      "difficulty": "Intermediate",
+      "category": "Pull Request Security",
+      "source": "gh-action-12-security/README.md",
+      "prompt": "A `pull_request_target` workflow that checks out the pull request's head commit and runs `npm install` is safe, because the workflow file comes from the base branch.",
+      "correct": false,
+      "explanation": "The workflow definition is trusted, but `npm install` and the test scripts come from the pull request. They run with repository secrets and a write-capable token, so the attacker controls code running with elevated access.",
+      "assessmentArea": "fundamentals"
+    },
+    {
+      "type": "match",
+      "difficulty": "Intermediate",
+      "category": "Action Pinning",
+      "source": "gh-action-12-security/README.md",
+      "prompt": "Match each action reference to how it behaves:",
+      "pairs": [
+        {
+          "left": "`actions/checkout@v6`",
+          "right": "Moves to every new v6 release"
+        },
+        {
+          "left": "`actions/checkout@v6.0.0`",
+          "right": "Fixed release name, but the tag can be force-pushed"
+        },
+        {
+          "left": "`actions/checkout@<40-character SHA>`",
+          "right": "Cannot change: always the same code"
+        },
+        {
+          "left": "`.github/dependabot.yml`",
+          "right": "Opens pull requests when new action versions are released"
+        }
+      ],
+      "explanation": "Tags can be moved by whoever controls the action's repository. A full commit SHA is immutable, and Dependabot keeps pinned references up to date.",
+      "assessmentArea": "fundamentals"
     }
   ]
 });

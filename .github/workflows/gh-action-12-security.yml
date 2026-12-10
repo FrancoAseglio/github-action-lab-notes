@@ -14,6 +14,12 @@ on:
       - '.github/workflows/gh-action-12-security.yml'
 
   workflow_dispatch:
+    inputs:
+      untrusted-text:
+        description: Text treated as untrusted input
+        required: false
+        # Looks like a shell command on purpose: it must be printed, never executed.
+        default: '$(whoami)'
 
 # GitHub automatically generates a temporary GITHUB_TOKEN for each workflow run.
 #
@@ -87,3 +93,30 @@ jobs:
             echo "::error::Repository secret is missing."
             exit 1
           fi
+
+  untrusted-input:
+    runs-on: ubuntu-latest
+
+    # Printing values needs no GITHUB_TOKEN permissions.
+    permissions: {}
+
+    steps:
+      # Pull request titles, branch names, issue bodies and dispatch inputs
+      # can contain text chosen by someone else.
+      #
+      # UNSAFE: run: echo "${{ github.event.pull_request.title }}"
+      # ${{ }} is substituted into the script before bash runs it,
+      # so a title like $(curl ...) would execute as a command.
+      #
+      # SAFE: map the value to an environment variable.
+      # bash expands "$PR_TITLE" as data and never executes its contents.
+      - name: Print untrusted input safely
+        env:
+          # Falls back to the same default on push and pull_request runs.
+          UNTRUSTED_TEXT: ${{ inputs.untrusted-text || '$(whoami)' }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          printf 'Untrusted text: %s\n' "$UNTRUSTED_TEXT"
+          printf 'Pull request title: %s\n' "${PR_TITLE:-<not a pull request>}"
+          printf 'Head branch: %s\n' "${HEAD_REF:-<not a pull request>}"

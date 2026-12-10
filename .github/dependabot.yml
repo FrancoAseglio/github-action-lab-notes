@@ -1,0 +1,17 @@
+# Dependabot opens pull requests when actions used by this repository
+# release new versions. See Lab 12 - Third-party Actions.
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    # "/" covers .github/workflows; the glob covers local composite actions.
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: weekly
+    # Bundle all action updates into a single pull request.
+    groups:
+      github-actions:
+        patterns:
+          - '*'
