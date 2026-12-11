@@ -161,7 +161,7 @@ The action does not hardcode which project to test. The caller passes the direct
 ```yaml
 with:
   node-version: '22'
-  working-directory: gh-action-8-custom-actions
+  working-directory: 08-custom-actions
 ```
 
 Inside the action, each `run` step uses `working-directory: ${{ inputs.working-directory }}`.
@@ -238,7 +238,7 @@ Give the action step the ID `test`:
   uses: ./.github/actions/run-node-tests
   with:
     node-version: '22'
-    working-directory: gh-action-8-custom-actions
+    working-directory: 08-custom-actions
 ```
 
 Run the workflow and inspect the output.
@@ -267,7 +267,7 @@ Run the workflow and confirm that it prints the greeting. Then change the `name`
 Run the local tests for the JavaScript action, including its invalid-input cases:
 
 ```bash
-cd gh-action-8-custom-actions
+cd 08-custom-actions
 npm test
 ```
 
@@ -277,7 +277,7 @@ Create another workflow that calls the same local action.
 
 - Use a different workflow trigger.
 - Pass a different Node.js version.
-- Point `working-directory` at another Node.js project, for example `gh-action-7-reusable-workflows`.
+- Point `working-directory` at another Node.js project, for example `07-reusable-workflows`.
 - Keep the action implementation unchanged.
 - Compare the two workflow executions.
 

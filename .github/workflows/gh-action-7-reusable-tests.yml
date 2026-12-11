@@ -25,9 +25,9 @@ jobs:
           node-version: ${{ inputs.node-version }}
 
       - name: Install dependencies
-        working-directory: gh-action-7-reusable-workflows
+        working-directory: 07-reusable-workflows
         run: npm ci
 
       - name: Run tests
-        working-directory: gh-action-7-reusable-workflows
+        working-directory: 07-reusable-workflows
         run: npm test

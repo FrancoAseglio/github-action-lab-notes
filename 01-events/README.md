@@ -22,7 +22,7 @@ _events, branch filters and path filters_.
 .github/workflows/
 └── gh-action-1-events.yml
 
-gh-action-1-events/
+01-events/
 └── README.md
 ```
 
@@ -33,9 +33,9 @@ gh-action-1-events/
 Modify a file inside the Lab 1 directory and push to `main`:
 
 ```bash
-echo "Push event experiment" >> gh-action-1-events/test.txt
+echo "Push event experiment" >> 01-events/test.txt
 
-git add gh-action-1-events/test.txt
+git add 01-events/test.txt
 
 git commit -m "test: explore push event"
 
@@ -67,9 +67,9 @@ Create a feature branch and push a change:
 ```bash
 git switch -c feature/pr-experiment
 
-echo "Pull request experiment" >> gh-action-1-events/pr-test.txt
+echo "Pull request experiment" >> 01-events/pr-test.txt
 
-git add gh-action-1-events/pr-test.txt
+git add 01-events/pr-test.txt
 
 git commit -m "test: explore pull request events"
 
@@ -87,9 +87,9 @@ gh pr create --base main --head feature/pr-experiment \
 Push another commit to trigger `synchronize`:
 
 ```bash
-echo "Another commit" >> gh-action-1-events/pr-test.txt
+echo "Another commit" >> 01-events/pr-test.txt
 
-git add gh-action-1-events/pr-test.txt
+git add 01-events/pr-test.txt
 
 git commit -m "test: update pull request"
 
@@ -106,7 +106,7 @@ git push
 The workflow combines:
 
 - `branches`: only pushes to `main` trigger execution.
-- `paths`: only changes inside `gh-action-1-events/` or its workflow file trigger execution.
+- `paths`: only changes inside `01-events/` or its workflow file trigger execution.
 
 Try modifying a file outside the Lab 1 directory and compare the results.
 

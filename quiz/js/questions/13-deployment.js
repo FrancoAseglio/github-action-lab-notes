@@ -8,7 +8,7 @@ window.Quiz.questionData.push({
       "type": "tf",
       "difficulty": "Easy",
       "category": "Continuous Deployment",
-      "source": "gh-action-13-deployment/README.md",
+      "source": "13-deployment/README.md",
       "prompt": "Continuous Deployment in Lab 13 means automatically deploying validated code after the required checks succeed.",
       "correct": true,
       "explanation": "CD extends the CI pipeline by deploying a successful build to staging and, after approval, production.",
@@ -34,7 +34,7 @@ window.Quiz.questionData.push({
       "type": "match",
       "difficulty": "Intermediate",
       "category": "Deployment Configuration",
-      "source": "gh-action-13-deployment/README.md",
+      "source": "13-deployment/README.md",
       "prompt": "Match each Lab 13 deployment concept to its purpose:",
       "pairs": [
         {
@@ -129,7 +129,7 @@ window.Quiz.questionData.push({
       "type": "command",
       "difficulty": "Easy",
       "category": "GitHub CLI",
-      "source": "gh-action-13-deployment/README.md",
+      "source": "13-deployment/README.md",
       "prompt": "Write the command that manually starts `gh-action-13-deployment.yml` on `main`.",
       "placeholder": "gh workflow run ...",
       "acceptedAnswers": [

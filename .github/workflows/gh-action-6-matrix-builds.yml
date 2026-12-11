@@ -5,12 +5,12 @@ on:
     branches:
       - main
     paths:
-      - 'gh-action-6-matrix-builds/**'
+      - '06-matrix-builds/**'
       - '.github/workflows/gh-action-6-matrix-builds.yml'
 
   pull_request:
     paths:
-      - 'gh-action-6-matrix-builds/**'
+      - '06-matrix-builds/**'
       - '.github/workflows/gh-action-6-matrix-builds.yml'
 
   workflow_dispatch:
@@ -43,9 +43,9 @@ jobs:
           node-version: ${{ matrix.node-version }}
 
       - name: Install dependencies
-        working-directory: gh-action-6-matrix-builds
+        working-directory: 06-matrix-builds
         run: npm ci
 
       - name: Run tests
-        working-directory: gh-action-6-matrix-builds
+        working-directory: 06-matrix-builds
         run: npm test

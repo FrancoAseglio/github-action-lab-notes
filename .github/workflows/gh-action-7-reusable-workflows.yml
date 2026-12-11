@@ -5,13 +5,13 @@ on:
     branches:
       - main
     paths:
-      - 'gh-action-7-reusable-workflows/**'
+      - '07-reusable-workflows/**'
       - '.github/workflows/gh-action-7-reusable-workflows.yml'
       - '.github/workflows/gh-action-7-reusable-tests.yml'
 
   pull_request:
     paths:
-      - 'gh-action-7-reusable-workflows/**'
+      - '07-reusable-workflows/**'
       - '.github/workflows/gh-action-7-reusable-workflows.yml'
       - '.github/workflows/gh-action-7-reusable-tests.yml'
 

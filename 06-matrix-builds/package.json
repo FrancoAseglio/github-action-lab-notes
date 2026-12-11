@@ -1,5 +1,5 @@
 {
-  "name": "gh-action-6-matrix-builds",
+  "name": "06-matrix-builds",
   "version": "1.0.0",
   "private": true,
   "scripts": {

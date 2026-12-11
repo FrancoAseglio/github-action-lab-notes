@@ -5,12 +5,12 @@ on:
     branches:
       - main
     paths:
-      - 'gh-action-2-variables/**'
+      - '02-variables/**'
       - '.github/workflows/gh-action-2-variables.yml'
 
   pull_request:
     paths:
-      - 'gh-action-2-variables/**'
+      - '02-variables/**'
       - '.github/workflows/gh-action-2-variables.yml'
 
   workflow_dispatch:
@@ -20,7 +20,7 @@ permissions:
 
 # Workflow-level environment variable
 env:
-  APP_NAME: github-action-lab
+  APP_NAME: github-actions-lab-notes
 
 jobs:
   inspect-context:

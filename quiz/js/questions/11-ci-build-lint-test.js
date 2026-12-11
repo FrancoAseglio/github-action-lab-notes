@@ -8,7 +8,7 @@ window.Quiz.questionData.push({
       "type": "mcq",
       "difficulty": "Easy",
       "category": "Dependency Management",
-      "source": "gh-action-11-ci-build-lint-test/README.md",
+      "source": "11-ci-build-lint-test/README.md",
       "prompt": "Why does Lab 11 commit `poetry.lock`?",
       "options": [
         "It records exact resolved dependency versions so local and CI installs are consistent",
@@ -51,7 +51,7 @@ window.Quiz.questionData.push({
       "type": "tf",
       "difficulty": "Easy",
       "category": "Formatting",
-      "source": "gh-action-11-ci-build-lint-test/README.md",
+      "source": "11-ci-build-lint-test/README.md",
       "prompt": "The Lab 11 `ruff format --check` command automatically reformats files that don't follow Ruff's rules.",
       "correct": false,
       "explanation": "`--check` only reports files that need formatting. Run `ruff format .` without `--check` to apply formatting.",
@@ -77,7 +77,7 @@ window.Quiz.questionData.push({
       "type": "mcq",
       "difficulty": "Intermediate",
       "category": "Package Building",
-      "source": "gh-action-11-ci-build-lint-test/README.md",
+      "source": "11-ci-build-lint-test/README.md",
       "prompt": "Which distributions does `poetry build` generate for the Lab 11 project?",
       "options": [
         "A wheel and a source distribution",
@@ -109,7 +109,7 @@ window.Quiz.questionData.push({
       "type": "command",
       "difficulty": "Easy",
       "category": "GitHub CLI",
-      "source": "gh-action-11-ci-build-lint-test/README.md",
+      "source": "11-ci-build-lint-test/README.md",
       "prompt": "Write the command that manually starts `gh-action-11-ci-build-lint-test.yml` on `main`.",
       "placeholder": "gh workflow run ...",
       "acceptedAnswers": [

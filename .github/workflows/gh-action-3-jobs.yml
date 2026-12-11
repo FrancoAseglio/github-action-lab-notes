@@ -5,12 +5,12 @@ on:
     branches:
       - main
     paths:
-      - 'gh-action-3-jobs/**'
+      - '03-jobs/**'
       - '.github/workflows/gh-action-3-jobs.yml'
 
   pull_request:
     paths:
-      - 'gh-action-3-jobs/**'
+      - '03-jobs/**'
       - '.github/workflows/gh-action-3-jobs.yml'
 
   workflow_dispatch:

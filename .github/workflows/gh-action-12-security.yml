@@ -5,12 +5,12 @@ on:
     branches:
       - main
     paths:
-      - 'gh-action-12-security/**'
+      - '12-security/**'
       - '.github/workflows/gh-action-12-security.yml'
 
   pull_request:
     paths:
-      - 'gh-action-12-security/**'
+      - '12-security/**'
       - '.github/workflows/gh-action-12-security.yml'
 
   workflow_dispatch:

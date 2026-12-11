@@ -58,7 +58,7 @@ window.Quiz.questionData.push({
       "difficulty": "Intermediate",
       "category": "Filters",
       "source": ".github/workflows/gh-action-1-events.yml",
-      "prompt": "The Lab 1 workflow has a `paths` filter for `gh-action-1-events/**`. What happens if a push changes only an unrelated directory?",
+      "prompt": "The Lab 1 workflow has a `paths` filter for `01-events/**`. What happens if a push changes only an unrelated directory?",
       "options": [
         "The push does not match that workflow's path filter",
         "The workflow runs because every push matches every path filter",
@@ -73,7 +73,7 @@ window.Quiz.questionData.push({
       "type": "tf",
       "difficulty": "Intermediate",
       "category": "Event Context",
-      "source": "gh-action-1-events/README.md",
+      "source": "01-events/README.md",
       "prompt": "The values of `GITHUB_REF` and `GITHUB_SHA` are always identical regardless of which event triggered a workflow.",
       "correct": false,
       "explanation": "The lab calls out that `GITHUB_REF` and `GITHUB_SHA` depend on the triggering event. Compare their values across pushes, pull requests, and manual runs.",
@@ -83,7 +83,7 @@ window.Quiz.questionData.push({
       "type": "command",
       "difficulty": "Easy",
       "category": "GitHub CLI",
-      "source": "gh-action-1-events/README.md",
+      "source": "01-events/README.md",
       "prompt": "Write the command from Lab 1 that manually runs `gh-action-1-events.yml` using the `main` ref.",
       "placeholder": "gh workflow run ...",
       "acceptedAnswers": [

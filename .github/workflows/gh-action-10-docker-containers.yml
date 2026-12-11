@@ -5,12 +5,12 @@ on:
     branches:
       - main
     paths:
-      - 'gh-action-10-docker-containers/**'
+      - '10-docker-containers/**'
       - '.github/workflows/gh-action-10-docker-containers.yml'
 
   pull_request:
     paths:
-      - 'gh-action-10-docker-containers/**'
+      - '10-docker-containers/**'
       - '.github/workflows/gh-action-10-docker-containers.yml'
 
   workflow_dispatch:
@@ -39,11 +39,11 @@ jobs:
           node -p "process.platform"
 
       - name: Install dependencies
-        working-directory: gh-action-10-docker-containers
+        working-directory: 10-docker-containers
         run: npm ci
 
       - name: Run tests
-        working-directory: gh-action-10-docker-containers
+        working-directory: 10-docker-containers
         run: npm test
 
   container-job:
@@ -100,9 +100,9 @@ jobs:
           NODE
 
       - name: Install dependencies
-        working-directory: gh-action-10-docker-containers
+        working-directory: 10-docker-containers
         run: npm ci
 
       - name: Run tests
-        working-directory: gh-action-10-docker-containers
+        working-directory: 10-docker-containers
         run: npm test

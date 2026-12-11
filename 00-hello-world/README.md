@@ -28,7 +28,7 @@ The workflow automatically executes when:
 .github/workflows/
 └── gh-action-0-hello-world.yml
 
-gh-action-0/
+00-hello-world/
 ├── README.md
 └── scripts/
     └── hello.sh

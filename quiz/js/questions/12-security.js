@@ -24,7 +24,7 @@ window.Quiz.questionData.push({
       "type": "match",
       "difficulty": "Intermediate",
       "category": "Token Permissions",
-      "source": "gh-action-12-security/README.md",
+      "source": "12-security/README.md",
       "prompt": "Match each Lab 12 permission or token setting to its purpose:",
       "pairs": [
         {
@@ -67,7 +67,7 @@ window.Quiz.questionData.push({
       "type": "tf",
       "difficulty": "Easy",
       "category": "GitHub CLI",
-      "source": "gh-action-12-security/README.md",
+      "source": "12-security/README.md",
       "prompt": "`GITHUB_TOKEN` and `GH_TOKEN` are separate credentials in the Lab 12 workflow.",
       "correct": false,
       "explanation": "`GITHUB_TOKEN` is the temporary credential generated for the workflow run. `GH_TOKEN` is the environment variable GitHub CLI reads to use that same token.",
@@ -103,7 +103,7 @@ window.Quiz.questionData.push({
       "type": "command",
       "difficulty": "Easy",
       "category": "GitHub CLI",
-      "source": "gh-action-12-security/README.md",
+      "source": "12-security/README.md",
       "prompt": "Write the command that manually starts `gh-action-12-security.yml` on `main`.",
       "placeholder": "gh workflow run ...",
       "acceptedAnswers": [
@@ -161,7 +161,7 @@ window.Quiz.questionData.push({
       "type": "tf",
       "difficulty": "Intermediate",
       "category": "Pull Request Security",
-      "source": "gh-action-12-security/README.md",
+      "source": "12-security/README.md",
       "prompt": "A `pull_request_target` workflow that checks out the pull request's head commit and runs `npm install` is safe, because the workflow file comes from the base branch.",
       "correct": false,
       "explanation": "The workflow definition is trusted, but `npm install` and the test scripts come from the pull request. They run with repository secrets and a write-capable token, so the attacker controls code running with elevated access.",
@@ -171,7 +171,7 @@ window.Quiz.questionData.push({
       "type": "match",
       "difficulty": "Intermediate",
       "category": "Action Pinning",
-      "source": "gh-action-12-security/README.md",
+      "source": "12-security/README.md",
       "prompt": "Match each action reference to how it behaves:",
       "pairs": [
         {

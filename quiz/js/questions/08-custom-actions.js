@@ -8,7 +8,7 @@ window.Quiz.questionData.push({
       "type": "mcq",
       "difficulty": "Easy",
       "category": "Workflows and Actions",
-      "source": "gh-action-8-custom-actions/README.md",
+      "source": "08-custom-actions/README.md",
       "prompt": "What does a workflow define, compared with an action?",
       "options": [
         "A workflow defines an automated process; an action is a reusable unit executed as a job step",
@@ -24,7 +24,7 @@ window.Quiz.questionData.push({
       "type": "mcq",
       "difficulty": "Intermediate",
       "category": "Reuse Boundaries",
-      "source": "gh-action-8-custom-actions/README.md",
+      "source": "08-custom-actions/README.md",
       "prompt": "Which is the key difference between a reusable workflow and a custom action?",
       "options": [
         "A reusable workflow reuses jobs and pipeline logic; a custom action reuses steps and operations",
@@ -72,7 +72,7 @@ window.Quiz.questionData.push({
       "type": "tf",
       "difficulty": "Intermediate",
       "category": "Caller Prerequisites",
-      "source": "gh-action-8-custom-actions/README.md",
+      "source": "08-custom-actions/README.md",
       "prompt": "The Lab 8 composite action checks out the repository source code automatically before running tests.",
       "correct": false,
       "explanation": "The caller workflow must check out the repository first. The composite action assumes the source files are already available and does not perform checkout.",
@@ -137,7 +137,7 @@ window.Quiz.questionData.push({
       "type": "command",
       "difficulty": "Easy",
       "category": "GitHub CLI",
-      "source": "gh-action-8-custom-actions/README.md",
+      "source": "08-custom-actions/README.md",
       "prompt": "Write the command that manually starts `gh-action-8-custom-actions.yml` on `main`.",
       "placeholder": "gh workflow run ...",
       "acceptedAnswers": [

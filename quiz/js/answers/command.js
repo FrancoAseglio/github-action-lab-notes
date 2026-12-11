@@ -7,7 +7,7 @@
 
     const root = el('div', '', `
       <div class="cli${result}">
-        <div class="cli__top"><span>student@github-action-lab:~/workspace</span><span>bash</span></div>
+        <div class="cli__top"><span>student@github-actions-lab-notes:~/workspace</span><span>bash</span></div>
         <div class="cli__row">
           <span class="cli__prompt">$</span>
           <input class="cli__input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />

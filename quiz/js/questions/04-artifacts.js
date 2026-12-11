@@ -24,7 +24,7 @@ window.Quiz.questionData.push({
       "type": "mcq",
       "difficulty": "Intermediate",
       "category": "Artifact Basics",
-      "source": "gh-action-4-artifacts/README.md",
+      "source": "04-artifacts/README.md",
       "prompt": "Why do the `build` and `report` jobs each download `build-report`?",
       "options": [
         "Each job has its own runner workspace and needs the artifact copied into it",
@@ -73,7 +73,7 @@ window.Quiz.questionData.push({
       "type": "mcq",
       "difficulty": "Intermediate",
       "category": "Artifacts vs Caches",
-      "source": "gh-action-4-artifacts/README.md",
+      "source": "04-artifacts/README.md",
       "prompt": "Which use case best fits a workflow artifact rather than a dependency cache?",
       "options": [
         "Passing a generated report from one job to another",

@@ -5,12 +5,12 @@ on:
     branches:
       - main
     paths:
-      - 'gh-action-4-artifacts/**'
+      - '04-artifacts/**'
       - '.github/workflows/gh-action-4-artifacts.yml'
 
   pull_request:
     paths:
-      - 'gh-action-4-artifacts/**'
+      - '04-artifacts/**'
       - '.github/workflows/gh-action-4-artifacts.yml'
 
   workflow_dispatch:

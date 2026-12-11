@@ -24,7 +24,7 @@ window.Quiz.questionData.push({
       "type": "tf",
       "difficulty": "Intermediate",
       "category": "Cache Basics",
-      "source": "gh-action-5-caching/README.md",
+      "source": "05-caching/README.md",
       "prompt": "When the cache is restored, the Lab 5 workflow skips `npm ci` because `node_modules/` is already cached.",
       "correct": false,
       "explanation": "The cache contains npm's downloaded package data, not the installed `node_modules/` tree. `npm ci` still installs dependencies on each run and can reuse cached downloads.",
@@ -46,7 +46,7 @@ window.Quiz.questionData.push({
           "right": "Separates cache entries by operating system"
         },
         {
-          "left": "`${{ hashFiles('gh-action-5-caching/package-lock.json') }}`",
+          "left": "`${{ hashFiles('05-caching/package-lock.json') }}`",
           "right": "Changes the key when the lockfile content changes"
         }
       ],
@@ -57,7 +57,7 @@ window.Quiz.questionData.push({
       "type": "mcq",
       "difficulty": "Intermediate",
       "category": "Cache Invalidation",
-      "source": "gh-action-5-caching/README.md",
+      "source": "05-caching/README.md",
       "prompt": "What normally happens after `package-lock.json` changes?",
       "options": [
         "Its hash changes, producing a different cache key and typically a cache miss",
@@ -89,7 +89,7 @@ window.Quiz.questionData.push({
       "type": "command",
       "difficulty": "Easy",
       "category": "GitHub CLI",
-      "source": "gh-action-5-caching/README.md",
+      "source": "05-caching/README.md",
       "prompt": "Write the Lab 5 command that manually starts `gh-action-5-caching.yml` on `main`.",
       "placeholder": "gh workflow run ...",
       "acceptedAnswers": [

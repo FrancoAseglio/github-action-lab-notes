@@ -33,6 +33,10 @@ The quiz currently covers Labs 0–13:
 13. Workflow permissions, repository secrets, least privilege, script injection and action pinning (Lab 12)
 14. Continuous Deployment with GitHub Environments, artifact promotion and deployment concurrency (Lab 13)
 
+Every run shows the questions in a new random order, and shuffles the
+multiple-choice answers and the matching pairs, so you learn the content
+rather than the positions.
+
 Choose **Browse Question Index** to search and filter the questions by topic
 or knowledge type. Answers and explanations stay hidden until opened.
 

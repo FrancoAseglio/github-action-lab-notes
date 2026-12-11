@@ -24,7 +24,7 @@ window.Quiz.questionData.push({
       "type": "mcq",
       "difficulty": "Easy",
       "category": "Job vs Step Conditions",
-      "source": "gh-action-9-conditional-execution/README.md",
+      "source": "09-conditional-execution/README.md",
       "prompt": "What happens when a step-level `if` condition evaluates to false?",
       "options": [
         "That step is skipped, while the rest of the job can continue",
@@ -50,7 +50,7 @@ window.Quiz.questionData.push({
       "type": "match",
       "difficulty": "Intermediate",
       "category": "Contexts",
-      "source": "gh-action-9-conditional-execution/README.md",
+      "source": "09-conditional-execution/README.md",
       "prompt": "Match each Lab 9 expression to the information it provides:",
       "pairs": [
         {
@@ -89,7 +89,7 @@ window.Quiz.questionData.push({
       "type": "tf",
       "difficulty": "Intermediate",
       "category": "Job Dependencies",
-      "source": "gh-action-9-conditional-execution/README.md",
+      "source": "09-conditional-execution/README.md",
       "prompt": "By default, a job that declares `needs: prepare` runs only when `prepare` succeeds.",
       "correct": true,
       "explanation": "A dependent job normally requires its dependencies to succeed. A status check function such as `always()` can change that behavior.",
@@ -99,7 +99,7 @@ window.Quiz.questionData.push({
       "type": "command",
       "difficulty": "Easy",
       "category": "GitHub CLI",
-      "source": "gh-action-9-conditional-execution/README.md",
+      "source": "09-conditional-execution/README.md",
       "prompt": "Write the command that manually starts `gh-action-9-conditional-execution.yml` on `main`.",
       "placeholder": "gh workflow run ...",
       "acceptedAnswers": [

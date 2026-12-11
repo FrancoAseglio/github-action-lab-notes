@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - 'gh-action-1-events/**'
+      - '01-events/**'
       - '.github/workflows/gh-action-1-events.yml'
 
   pull_request:
@@ -14,7 +14,7 @@ on:
       - synchronize
       - reopened
     paths:
-      - 'gh-action-1-events/**'
+      - '01-events/**'
       - '.github/workflows/gh-action-1-events.yml'
 
   workflow_dispatch:

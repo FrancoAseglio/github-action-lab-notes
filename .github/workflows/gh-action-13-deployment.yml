@@ -5,13 +5,13 @@ on:
     branches:
       - main
     paths:
-      - 'gh-action-13-deployment/**'
+      - '13-deployment/**'
       - '.github/actions/verify-deployment-target/**'
       - '.github/workflows/gh-action-13-deployment.yml'
 
   pull_request:
     paths:
-      - 'gh-action-13-deployment/**'
+      - '13-deployment/**'
       - '.github/actions/verify-deployment-target/**'
       - '.github/workflows/gh-action-13-deployment.yml'
 

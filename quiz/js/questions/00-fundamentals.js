@@ -24,7 +24,7 @@ window.Quiz.questionData.push({
       "type": "match",
       "difficulty": "Easy",
       "category": "Workflow Basics",
-      "source": "gh-action-0/README.md",
+      "source": "00-hello-world/README.md",
       "prompt": "Match each GitHub Actions building block with its role:",
       "pairs": [
         {
@@ -65,7 +65,7 @@ window.Quiz.questionData.push({
       "type": "mcq",
       "difficulty": "Intermediate",
       "category": "Runner Isolation",
-      "source": "gh-action-3-jobs/README.md",
+      "source": "03-jobs/README.md",
       "prompt": "When two jobs in a workflow run on separate GitHub-hosted runners, what should you assume about their workspaces?",
       "options": [
         "They are separate; files are not automatically shared between jobs",
@@ -81,7 +81,7 @@ window.Quiz.questionData.push({
       "type": "command",
       "difficulty": "Easy",
       "category": "GitHub CLI",
-      "source": "gh-action-0/README.md",
+      "source": "00-hello-world/README.md",
       "prompt": "Write the GitHub CLI command from Lab 0 that manually queues the hello-world workflow on `main`.",
       "placeholder": "gh workflow run ...",
       "acceptedAnswers": [

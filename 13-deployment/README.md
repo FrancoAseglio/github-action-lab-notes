@@ -150,7 +150,7 @@ Therefore, the deployment jobs check out the repository before referencing the a
 │   └── workflows/
 │       └── gh-action-13-deployment.yml
 │
-└── gh-action-13-deployment/
+└── 13-deployment/
     └── README.md
 ```
 

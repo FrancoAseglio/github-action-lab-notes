@@ -1,5 +1,5 @@
 {
-  "name": "gh-action-10-docker-containers",
+  "name": "07-reusable-workflows",
   "version": "1.0.0",
   "private": true,
   "scripts": {

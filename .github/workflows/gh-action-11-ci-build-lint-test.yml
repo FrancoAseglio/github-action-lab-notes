@@ -5,12 +5,12 @@ on:
     branches:
       - main
     paths:
-      - 'gh-action-11-ci-build-lint-test/**'
+      - '11-ci-build-lint-test/**'
       - '.github/workflows/gh-action-11-ci-build-lint-test.yml'
 
   pull_request:
     paths:
-      - 'gh-action-11-ci-build-lint-test/**'
+      - '11-ci-build-lint-test/**'
       - '.github/workflows/gh-action-11-ci-build-lint-test.yml'
 
   workflow_dispatch:
@@ -24,7 +24,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: gh-action-11-ci-build-lint-test
+        working-directory: 11-ci-build-lint-test
 
     steps:
       - name: Checkout repository

@@ -4,12 +4,12 @@ name: GH Action 0 - Hello World
 on:
   push:
     paths:
-      - 'gh-action-0/**'
+      - '00-hello-world/**'
       - '.github/workflows/gh-action-0-hello-world.yml'
 
   pull_request:
     paths:
-      - 'gh-action-0/**'
+      - '00-hello-world/**'
       - '.github/workflows/gh-action-0-hello-world.yml'
 
   workflow_dispatch:
@@ -39,4 +39,4 @@ jobs:
 
       # Step 3: Execute a repository script
       - name: Run hello script
-        run: bash gh-action-0/scripts/hello.sh
+        run: bash 00-hello-world/scripts/hello.sh

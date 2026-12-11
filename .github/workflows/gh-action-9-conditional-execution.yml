@@ -5,12 +5,12 @@ on:
     branches:
       - main
     paths:
-      - 'gh-action-9-conditional-execution/**'
+      - '09-conditional-execution/**'
       - '.github/workflows/gh-action-9-conditional-execution.yml'
 
   pull_request:
     paths:
-      - 'gh-action-9-conditional-execution/**'
+      - '09-conditional-execution/**'
       - '.github/workflows/gh-action-9-conditional-execution.yml'
 
   workflow_dispatch:

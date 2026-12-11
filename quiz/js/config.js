@@ -3,7 +3,7 @@
   Quiz.questionData = [];
   const CONFIG = {
     repoOwner: 'FrancoAseglio',
-    repoName: 'github-action-lab',
+    repoName: 'github-actions-lab-notes',
     branch: 'main',
     get repoUrl() { return `https://github.com/${this.repoOwner}/${this.repoName}`; },
     /** Turns a repo-relative path (a question's "source") into a GitHub link. */

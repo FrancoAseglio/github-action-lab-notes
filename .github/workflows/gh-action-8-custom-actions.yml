@@ -5,14 +5,14 @@ on:
     branches:
       - main
     paths:
-      - 'gh-action-8-custom-actions/**'
+      - '08-custom-actions/**'
       - '.github/actions/run-node-tests/**'
       - '.github/actions/greet/**'
       - '.github/workflows/gh-action-8-custom-actions.yml'
 
   pull_request:
     paths:
-      - 'gh-action-8-custom-actions/**'
+      - '08-custom-actions/**'
       - '.github/actions/run-node-tests/**'
       - '.github/actions/greet/**'
       - '.github/workflows/gh-action-8-custom-actions.yml'
@@ -35,7 +35,7 @@ jobs:
         uses: ./.github/actions/run-node-tests
         with:
           node-version: '22'
-          working-directory: gh-action-8-custom-actions
+          working-directory: 08-custom-actions
 
       # Call the JavaScript action and expose its output through the step ID.
       - name: Create greeting

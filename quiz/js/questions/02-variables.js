@@ -31,7 +31,7 @@ window.Quiz.questionData.push({
       "type": "mcq",
       "difficulty": "Intermediate",
       "category": "Environment Scope",
-      "source": "gh-action-2-variables/README.md",
+      "source": "02-variables/README.md",
       "prompt": "If the same environment variable is defined at workflow, job, and step scopes, which value takes precedence in that step?",
       "options": [
         "The step-level value",
@@ -73,7 +73,7 @@ window.Quiz.questionData.push({
       "type": "mcq",
       "difficulty": "Easy",
       "category": "Contexts",
-      "source": "gh-action-2-variables/README.md",
+      "source": "02-variables/README.md",
       "prompt": "Which context does the lab use to read a repository variable named `DEPLOY_REGION`?",
       "options": [
         "`vars.DEPLOY_REGION`",

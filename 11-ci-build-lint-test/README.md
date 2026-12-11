@@ -31,7 +31,7 @@ In this lab, the pipeline performs four main operations:
 ## Project Structure
 
 ```text
-gh-action-11-ci-build-lint-test/
+11-ci-build-lint-test/
 ├── README.md
 ├── pyproject.toml
 ├── poetry.lock

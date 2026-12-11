@@ -40,7 +40,7 @@ window.Quiz.questionData.push({
       "type": "match",
       "difficulty": "Intermediate",
       "category": "Inputs and Outputs",
-      "source": "gh-action-7-reusable-workflows/README.md",
+      "source": "07-reusable-workflows/README.md",
       "prompt": "Match each reusable-workflow value to where it is declared or read:",
       "pairs": [
         {
@@ -63,7 +63,7 @@ window.Quiz.questionData.push({
       "type": "tf",
       "difficulty": "Intermediate",
       "category": "Secrets",
-      "source": "gh-action-7-reusable-workflows/README.md",
+      "source": "07-reusable-workflows/README.md",
       "prompt": "A caller can pass a secret to a reusable workflow, but the secret value should never be printed in workflow logs.",
       "correct": true,
       "explanation": "The Lab 7 instructions show passing secrets through the caller and explicitly warn not to print secret values in logs.",
@@ -73,7 +73,7 @@ window.Quiz.questionData.push({
       "type": "match",
       "difficulty": "Advanced",
       "category": "Workflow Outputs",
-      "source": "gh-action-7-reusable-workflows/README.md",
+      "source": "07-reusable-workflows/README.md",
       "prompt": "Match each output expression to its level in the Lab 7 output chain:",
       "pairs": [
         {
@@ -100,7 +100,7 @@ window.Quiz.questionData.push({
       "type": "mcq",
       "difficulty": "Intermediate",
       "category": "Workflow Reuse",
-      "source": "gh-action-7-reusable-workflows/README.md",
+      "source": "07-reusable-workflows/README.md",
       "prompt": "What is the main benefit of having multiple caller workflows use the same reusable workflow?",
       "options": [
         "They share one implementation while each caller can provide different inputs",
@@ -116,7 +116,7 @@ window.Quiz.questionData.push({
       "type": "command",
       "difficulty": "Easy",
       "category": "GitHub CLI",
-      "source": "gh-action-7-reusable-workflows/README.md",
+      "source": "07-reusable-workflows/README.md",
       "prompt": "Write the command that manually starts `gh-action-7-reusable-workflows.yml` on `main`.",
       "placeholder": "gh workflow run ...",
       "acceptedAnswers": [

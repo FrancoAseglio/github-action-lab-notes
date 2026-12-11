@@ -85,7 +85,7 @@ A cache key uniquely identifies the cached content.
 This lab uses:
 
 ```yaml
-key: npm-${{ runner.os }}-${{ hashFiles('gh-action-5-caching/package-lock.json') }}
+key: npm-${{ runner.os }}-${{ hashFiles('05-caching/package-lock.json') }}
 ```
 
 The key contains three parts:
@@ -155,7 +155,7 @@ gh run watch
 Inspect the configured cache key:
 
 ```yaml
-key: npm-${{ runner.os }}-${{ hashFiles('gh-action-5-caching/package-lock.json') }}
+key: npm-${{ runner.os }}-${{ hashFiles('05-caching/package-lock.json') }}
 ```
 
 - Identify how the operating system contributes to the key.
@@ -171,7 +171,7 @@ Modify the project dependencies and update `package-lock.json`.
 For example:
 
 ```bash
-cd gh-action-5-caching
+cd 05-caching
 npm install lodash
 cd ..
 ```
@@ -179,7 +179,7 @@ cd ..
 Commit and push the changes, then run the workflow again:
 
 ```bash
-git add gh-action-5-caching/package.json gh-action-5-caching/package-lock.json
+git add 05-caching/package.json 05-caching/package-lock.json
 git commit -m "lab 5: update dependencies"
 git push
 ```
